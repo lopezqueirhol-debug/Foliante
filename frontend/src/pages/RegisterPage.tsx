@@ -9,6 +9,7 @@ export function RegisterPage() {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState('');
 
   async function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -22,6 +23,15 @@ export function RegisterPage() {
     setLoading(true);
     const result = await register({ email: email.trim(), password });
     setLoading(false);
+
+    if (!result.ok) {
+      setErrors(result.errors);
+      return;
+    }
+
+    setErrors([]);
+    setPassword('');
+    setSuccess('Cuenta creada, inicia sesion.');
 
     navigate('/login', { replace: true });
   }
@@ -55,6 +65,8 @@ export function RegisterPage() {
           Registrarme
         </button>
       </form>
+
+      {success && <p role="status">{success}</p>}
 
       <Link to="/login">Ya tengo cuenta</Link>
 
