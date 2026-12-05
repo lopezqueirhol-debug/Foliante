@@ -18,7 +18,7 @@ const INVALID_CREDENTIALS_MESSAGE = 'Credenciales invalidas.';
 export async function loginUser(
   repository: UserRepository,
   hasher: PasswordHasher,
-  input: LoginUserInput,
+  input: LoginUserInput
 ): Promise<LoginUserResult> {
   const emailError = validateEmail(input.email);
 
@@ -29,10 +29,7 @@ export async function loginUser(
   const email = input.email.trim().toLowerCase();
   const user = repository.findByEmail(email);
 
-  const passwordMatches = await hasher.compare(
-    input.password,
-    user ? user.passwordHash : null,
-  );
+  const passwordMatches = await hasher.compare(input.password, user ? user.passwordHash : null);
 
   if (!user || !passwordMatches) {
     return {

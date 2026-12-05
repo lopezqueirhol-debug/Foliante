@@ -26,7 +26,7 @@ export function renderAuthView(root: HTMLElement, onLogin: () => void): void {
     {},
     el('label', {}, 'Correo ', emailInput),
     el('label', {}, 'Contraseña ', passwordInput),
-    el('button', { type: 'submit' }, 'Entrar'),
+    el('button', { type: 'submit' }, 'Entrar')
   );
 
   const registerButton = el('button', { type: 'button' }, 'Crear cuenta');

@@ -73,7 +73,7 @@ export function renderBooksView(root: HTMLElement, onLogout: () => void): void {
     {},
     el('h2', {}, 'Libros terminados por mes'),
     chartMessage,
-    chartContainer,
+    chartContainer
   );
 
   const titleInput = el('input', { name: 'title', required: '' });
@@ -92,7 +92,7 @@ export function renderBooksView(root: HTMLElement, onLogout: () => void): void {
     el('label', {}, 'Año de publicacion ', yearInput),
     el('label', {}, 'Fecha de fin ', finishedInput),
     submitButton,
-    cancelButton,
+    cancelButton
   );
 
   const logoutButton = el('button', { type: 'button' }, 'Cerrar sesion');
@@ -112,8 +112,7 @@ export function renderBooksView(root: HTMLElement, onLogout: () => void): void {
     editingId = book.id;
     titleInput.value = book.title;
     isbnInput.value = book.isbn;
-    yearInput.value =
-      book.publishedYear === null ? '' : String(book.publishedYear);
+    yearInput.value = book.publishedYear === null ? '' : String(book.publishedYear);
     finishedInput.value = book.finishedAt ?? '';
     submitButton.textContent = 'Guardar';
     cancelButton.hidden = false;
@@ -146,15 +145,10 @@ export function renderBooksView(root: HTMLElement, onLogout: () => void): void {
     for (const book of result.data) {
       const editButton = el('button', { type: 'button' }, 'Editar');
       const deleteButton = el('button', { type: 'button' }, 'Borrar');
-      const markButton = el(
-        'button',
-        { type: 'button' },
-        'Marcar como terminado',
-      );
+      const markButton = el('button', { type: 'button' }, 'Marcar como terminado');
       markButton.hidden = book.finishedAt !== null;
 
-      const finishedText =
-        book.finishedAt === null ? '' : `Terminado el ${book.finishedAt} `;
+      const finishedText = book.finishedAt === null ? '' : `Terminado el ${book.finishedAt} `;
 
       editButton.addEventListener('click', () => startEditing(book));
       deleteButton.addEventListener('click', () => void removeBook(book.id));
@@ -168,16 +162,14 @@ export function renderBooksView(root: HTMLElement, onLogout: () => void): void {
           finishedText,
           markButton,
           editButton,
-          deleteButton,
-        ),
+          deleteButton
+        )
       );
     }
   }
 
   async function loadStats(): Promise<void> {
-    const result = await apiRequest<FinishedByMonth[]>(
-      '/books/stats/finished-by-month',
-    );
+    const result = await apiRequest<FinishedByMonth[]>('/books/stats/finished-by-month');
 
     if (!result.ok) {
       if (result.status === 401) {
@@ -206,12 +198,9 @@ export function renderBooksView(root: HTMLElement, onLogout: () => void): void {
     chartContainer.append(canvas);
 
     const styles = getComputedStyle(document.documentElement);
-    const accent =
-      styles.getPropertyValue('--color-accent').trim() || '#1f4e79';
-    const textColor =
-      styles.getPropertyValue('--color-text').trim() || '#2b2620';
-    const gridColor =
-      styles.getPropertyValue('--color-border').trim() || '#e2d9c8';
+    const accent = styles.getPropertyValue('--color-accent').trim() || '#1f4e79';
+    const textColor = styles.getPropertyValue('--color-text').trim() || '#2b2620';
+    const gridColor = styles.getPropertyValue('--color-border').trim() || '#e2d9c8';
 
     chart = new Chart(canvas, {
       type: 'bar',
@@ -309,14 +298,7 @@ export function renderBooksView(root: HTMLElement, onLogout: () => void): void {
     onLogout();
   });
 
-  root.append(
-    el('h1', {}, 'Mis libros'),
-    logoutButton,
-    form,
-    message,
-    list,
-    chartSection,
-  );
+  root.append(el('h1', {}, 'Mis libros'), logoutButton, form, message, list, chartSection);
 
   void refresh();
 }

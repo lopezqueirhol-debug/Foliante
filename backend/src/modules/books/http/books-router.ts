@@ -28,10 +28,7 @@ function parseBookId(raw: string): number | null {
 const INVALID_ID_MESSAGE = 'El id debe ser un entero positivo.';
 const INVALID_BODY_MESSAGE = 'El cuerpo debe estar en formato JSON.';
 
-export function createBooksRouter(
-  repository: BookRepository,
-  tokenService: TokenService,
-) {
+export function createBooksRouter(repository: BookRepository, tokenService: TokenService) {
   const router = Router();
 
   router.use(createAuthMiddleware(tokenService));

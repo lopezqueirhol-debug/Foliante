@@ -18,10 +18,7 @@ export class SqliteUserRepository implements UserRepository {
             VALUES (?, ?)
         `);
 
-    const result = stmt.run(
-      newUser.email.trim().toLowerCase(),
-      newUser.passwordHash,
-    );
+    const result = stmt.run(newUser.email.trim().toLowerCase(), newUser.passwordHash);
 
     const user = this.findById(Number(result.lastInsertRowid));
     if (!user) {
