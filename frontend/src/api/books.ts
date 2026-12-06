@@ -37,5 +37,5 @@ export function updateBook(id: number, data: Partial<BookFormData>): Promise<Api
 }
 
 export function deleteBook(id: number): Promise<ApiResult<void>> {
-  return apiRequest<void>(`/books/${id}`, { method: `DETELE` });
+  return apiRequest<void>(`/books/${id}`, { method: 'DELETE' });
 }
