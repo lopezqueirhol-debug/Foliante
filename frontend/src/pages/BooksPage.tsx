@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { createBook, listBooks, type Book, type BookFormData } from '../api/books';
+import { createBook, listBooks, updateBook, type Book, type BookFormData } from '../api/books';
 import { BookModal } from '../components/BookModal';
 
 export function BooksPage() {
@@ -34,6 +34,25 @@ export function BooksPage() {
     return [];
   }
 
+  async function handleUpdate(data: BookFormData): Promise<string[]> {
+    if (!editing) {
+      return ['No hay libro seleccionado.'];
+    }
+    const result = await updateBook(editing.id, data);
+    if (!result.ok) {
+      return result.errors;
+    }
+    setEditing(null);
+    setModalOpen(false);
+    await reload();
+    return [];
+  }
+
+  function openEdit(book: Book) {
+    setEditing(book);
+    setModalOpen(true);
+  }
+
   return (
     <main>
       <h1>Biblioteca</h1>
@@ -43,7 +62,14 @@ export function BooksPage() {
       </button>
 
       {modalOpen && (
-        <BookModal book={null} onSave={handleCreate} onClose={() => setModalOpen(false)} />
+        <BookModal
+          book={editing}
+          onSave={editing ? handleUpdate : handleCreate}
+          onClose={() => {
+            setEditing(null);
+            setModalOpen(false);
+          }}
+        />
       )}
 
       {loading && <p>Cargando libros...</p>}
@@ -53,7 +79,10 @@ export function BooksPage() {
       <ul>
         {books.map((book) => (
           <li key={book.id}>
-            {book.title} - {book.isbn}
+            {book.title} - {book.isbn}{' '}
+            <button type="button" onClick={() => openEdit(book)}>
+              Editar
+            </button>
           </li>
         ))}
       </ul>
