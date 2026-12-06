@@ -1,32 +1,50 @@
 import { useEffect, useState } from 'react';
-import { listBooks, type Book } from '../api/books';
+import { createBook, listBooks, type Book, type BookFormData } from '../api/books';
+import { BookModal } from '../components/BookModal';
 
 export function BooksPage() {
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<string[]>([]);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editing, setEditing] = useState<Book | null>(null);
+
+  async function reload() {
+    const result = await listBooks();
+    if (result.ok) {
+      setBooks(result.data);
+      setErrors([]);
+    } else {
+      setErrors(result.errors);
+    }
+    setLoading(false);
+  }
 
   useEffect(() => {
-    let active = true;
-
-    listBooks().then((result) => {
-      if (!active) return;
-      if (result.ok) {
-        setBooks(result.data);
-      } else {
-        setErrors(result.errors);
-      }
-      setLoading(false);
-    });
-
-    return () => {
-      active = false;
-    };
+    void reload();
   }, []);
+
+  async function handleCreate(data: BookFormData): Promise<string[]> {
+    const result = await createBook(data);
+    if (!result.ok) {
+      return result.errors;
+    }
+    setModalOpen(false);
+    await reload();
+    return [];
+  }
 
   return (
     <main>
       <h1>Biblioteca</h1>
+
+      <button type="button" onClick={() => setModalOpen(true)}>
+        Nuevo libro
+      </button>
+
+      {modalOpen && (
+        <BookModal book={null} onSave={handleCreate} onClose={() => setModalOpen(false)} />
+      )}
 
       {loading && <p>Cargando libros...</p>}
       {errors.length > 0 && <p role="alert">{errors.join(' ')}</p>}
