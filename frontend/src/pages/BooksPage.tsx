@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react';
-import { createBook, listBooks, updateBook, type Book, type BookFormData } from '../api/books';
+import {
+  createBook,
+  deleteBook,
+  listBooks,
+  updateBook,
+  type Book,
+  type BookFormData,
+} from '../api/books';
 import { BookModal } from '../components/BookModal';
 
 export function BooksPage() {
@@ -8,6 +15,7 @@ export function BooksPage() {
   const [errors, setErrors] = useState<string[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Book | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null);
 
   async function reload() {
     const result = await listBooks();
@@ -53,6 +61,16 @@ export function BooksPage() {
     setModalOpen(true);
   }
 
+  async function handleDelete(id: number) {
+    const result = await deleteBook(id);
+    setPendingDeleteId(null);
+    if (!result.ok) {
+      setErrors(result.errors);
+      return;
+    }
+    await reload();
+  }
+
   return (
     <main>
       <h1>Biblioteca</h1>
@@ -83,6 +101,20 @@ export function BooksPage() {
             <button type="button" onClick={() => openEdit(book)}>
               Editar
             </button>
+            {pendingDeleteId === book.id ? (
+              <>
+                <button type="button" onClick={() => handleDelete(book.id)}>
+                  Confirmar eliminacion
+                </button>
+                <button type="button" onClick={() => setPendingDeleteId(null)}>
+                  Cancelar
+                </button>
+              </>
+            ) : (
+              <button type="button" onClick={() => setPendingDeleteId(book.id)}>
+                Eliminar
+              </button>
+            )}
           </li>
         ))}
       </ul>
