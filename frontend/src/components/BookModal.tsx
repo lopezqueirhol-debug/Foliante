@@ -1,5 +1,5 @@
 import { useState, type SyntheticEvent } from 'react';
-import { Book, BookFormData } from '../api/books';
+import type { Book, BookFormData } from '../api/books';
 
 interface BookModalProps {
   book: Book | null;
@@ -7,7 +7,7 @@ interface BookModalProps {
   onClose: () => void;
 }
 
-export function BookModel({ book, onSave, onClose }: BookModalProps) {
+export function BookModal({ book, onSave, onClose }: BookModalProps) {
   const [title, setTitle] = useState(book?.title ?? '');
   const [isbn, setIsbn] = useState(book?.isbn ?? '');
   const [publishedYear, setPublishedYear] = useState(book?.publishedYear?.toString() ?? '');
