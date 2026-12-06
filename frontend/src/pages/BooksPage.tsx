@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   createBook,
   deleteBook,
@@ -17,6 +18,7 @@ function todayAsIsoDate(): string {
 }
 
 export function BooksPage() {
+  const navigate = useNavigate();
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<string[]>([]);
@@ -29,6 +31,9 @@ export function BooksPage() {
     if (result.ok) {
       setBooks(result.data);
       setErrors([]);
+    } else if (result.status === 401) {
+      navigate('/login', { replace: true });
+      return;
     } else {
       setErrors(result.errors);
     }
@@ -42,6 +47,10 @@ export function BooksPage() {
   async function handleCreate(data: BookFormData): Promise<string[]> {
     const result = await createBook(data);
     if (!result.ok) {
+      if (result.status === 401) {
+        navigate('/login', { replace: true });
+        return [];
+      }
       return result.errors;
     }
     setModalOpen(false);
@@ -55,6 +64,10 @@ export function BooksPage() {
     }
     const result = await updateBook(editing.id, data);
     if (!result.ok) {
+      if (result.status === 401) {
+        navigate('/login', { replace: true });
+        return [];
+      }
       return result.errors;
     }
     setEditing(null);
@@ -72,6 +85,10 @@ export function BooksPage() {
     const result = await deleteBook(id);
     setPendingDeleteId(null);
     if (!result.ok) {
+      if (result.status === 401) {
+        navigate('/login', { replace: true });
+        return;
+      }
       setErrors(result.errors);
       return;
     }
@@ -82,6 +99,10 @@ export function BooksPage() {
     const finishedAt = book.finishedAt ? null : todayAsIsoDate();
     const result = await updateBook(book.id, { finishedAt });
     if (!result.ok) {
+      if (result.status === 401) {
+        navigate('/login', { replace: true });
+        return;
+      }
       setErrors(result.errors);
       return;
     }
