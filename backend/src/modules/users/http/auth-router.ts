@@ -4,18 +4,14 @@ import type { TokenService } from '../domain/token-service';
 import type { UserRepository } from '../domain/user-repository';
 import { registerUser } from '../application/register-user';
 import { loginUser } from '../application/login-user';
-import {
-  createdResponse,
-  okResponse,
-  errorResponse,
-} from '../../../shared/http/http-responses';
+import { createdResponse, okResponse, errorResponse } from '../../../shared/http/http-responses';
 
 const INVALID_BODY_MESSAGE = 'El cuerpo debe estar en formato JSON.';
 
 export function createAuthRouter(
   repository: UserRepository,
   hasher: PasswordHasher,
-  tokenService: TokenService,
+  tokenService: TokenService
 ) {
   const router = Router();
 
@@ -34,7 +30,7 @@ export function createAuthRouter(
       const status = result.reason === 'duplicate_email' ? 409 : 400;
       const response = errorResponse(
         status,
-        result.errors.map((error) => error.message),
+        result.errors.map((error) => error.message)
       );
       return res.status(response.status).json(response.body);
     }
@@ -61,7 +57,7 @@ export function createAuthRouter(
       const status = result.reason === 'invalid_credentials' ? 401 : 400;
       const response = errorResponse(
         status,
-        result.errors.map((error) => error.message),
+        result.errors.map((error) => error.message)
       );
       return res.status(response.status).json(response.body);
     }

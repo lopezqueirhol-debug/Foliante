@@ -1,9 +1,4 @@
-import express, {
-  type NextFunction,
-  type Application,
-  type Request,
-  type Response,
-} from 'express';
+import express, { type NextFunction, type Application, type Request, type Response } from 'express';
 import type { BookRepository } from './modules/books/domain/book-repository';
 import type { UserRepository } from './modules/users/domain/user-repository';
 import type { PasswordHasher } from './modules/users/domain/password-hasher';
@@ -20,10 +15,7 @@ export interface AppDependencies {
 
 function isJsonParseError(err: unknown): boolean {
   return (
-    typeof err === 'object' &&
-    err !== null &&
-    'type' in err &&
-    err.type === 'entity.parse.failed'
+    typeof err === 'object' && err !== null && 'type' in err && err.type === 'entity.parse.failed'
   );
 }
 
@@ -38,19 +30,13 @@ export function createApp(deps: AppDependencies): Application {
 
   app.use(
     '/api/auth',
-    createAuthRouter(
-      deps.userRepository,
-      deps.passwordHasher,
-      deps.tokenService,
-    ),
+    createAuthRouter(deps.userRepository, deps.passwordHasher, deps.tokenService)
   );
   app.use('/api', createBooksRouter(deps.bookRepository, deps.tokenService));
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (isJsonParseError(err)) {
-      res
-        .status(400)
-        .json({ errors: ['El cuerpo de la peticion no es un JSON valido.'] });
+      res.status(400).json({ errors: ['El cuerpo de la peticion no es un JSON valido.'] });
       return;
     }
 

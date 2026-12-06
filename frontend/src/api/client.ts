@@ -1,17 +1,12 @@
 import { clearToken, getToken } from '../auth/session';
 
 export const NETWORK_ERROR_MESSAGE = 'No se pudo conectar con el servidor.';
-export const SESSION_EXPIRED_MESSAGE =
-  'La sesion ha expirado. Inicia sesion de nuevo.';
+export const SESSION_EXPIRED_MESSAGE = 'La sesion ha expirado. Inicia sesion de nuevo.';
 
 export type ApiResult<T> =
-  | { ok: true; status: number; data: T }
-  | { ok: false; status: number; errors: string[] };
+  { ok: true; status: number; data: T } | { ok: false; status: number; errors: string[] };
 
-export async function apiRequest<T>(
-  path: string,
-  init: RequestInit = {},
-): Promise<ApiResult<T>> {
+export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<ApiResult<T>> {
   const token = getToken();
   const headers = new Headers(init.headers);
   headers.set('Content-Type', 'application/json');

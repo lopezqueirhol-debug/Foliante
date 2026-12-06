@@ -3,7 +3,7 @@ import { BookRepository } from '../domain/book-repository';
 
 export function listFinishedBooksByMonth(
   repository: BookRepository,
-  userId: number,
+  userId: number
 ): FinishedByMonth[] {
   return repository.countFinishedByMonth(userId);
 }

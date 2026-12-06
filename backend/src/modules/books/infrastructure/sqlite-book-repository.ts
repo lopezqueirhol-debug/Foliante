@@ -25,7 +25,7 @@ export class SqliteBookRepository implements BookRepository {
     const result = this.db
       .prepare(
         `INSERT INTO books (user_id, title, isbn, published_year, available, finished_at)
-         VALUES (?, ?, ?, ?, ?, ?)`,
+         VALUES (?, ?, ?, ?, ?, ?)`
       )
       .run(
         newBook.userId,
@@ -33,7 +33,7 @@ export class SqliteBookRepository implements BookRepository {
         newBook.isbn,
         newBook.publishedYear,
         newBook.available ? 1 : 0,
-        newBook.finishedAt,
+        newBook.finishedAt
       );
 
     const row = this.db
@@ -98,9 +98,7 @@ export class SqliteBookRepository implements BookRepository {
     params.push(id, userId);
     // Solo se interpolan nombres de columna fijos; los valores van siempre en params
     this.db
-      .prepare(
-        `UPDATE books SET ${assignments.join(', ')} WHERE id = ? AND user_id = ?`,
-      )
+      .prepare(`UPDATE books SET ${assignments.join(', ')} WHERE id = ? AND user_id = ?`)
       .run(...params);
 
     return this.findById(id, userId);
@@ -121,7 +119,7 @@ export class SqliteBookRepository implements BookRepository {
          FROM books
          WHERE user_id = ? AND finished_at IS NOT NULL
          GROUP BY month
-         ORDER BY month ASC`,
+         ORDER BY month ASC`
       )
       .all(userId) as unknown as MonthRow[];
 

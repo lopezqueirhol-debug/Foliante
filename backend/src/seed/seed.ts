@@ -99,7 +99,7 @@ async function main(): Promise<void> {
       }
 
       const existingIsbns = new Set(
-        bookRepository.findAll(user.id).map((book) => normalizeIsbn(book.isbn)),
+        bookRepository.findAll(user.id).map((book) => normalizeIsbn(book.isbn))
       );
 
       for (const seedBook of seedUser.books) {
@@ -125,7 +125,7 @@ async function main(): Promise<void> {
     }
 
     console.log(
-      `Seed completado: ${createdUsers} usuarios creados, ${existingUsers} ya existian; ${createdBooks} libros creados, ${existingBooks} ya existian.`,
+      `Seed completado: ${createdUsers} usuarios creados, ${existingUsers} ya existian; ${createdBooks} libros creados, ${existingBooks} ya existian.`
     );
   } finally {
     db.close();
