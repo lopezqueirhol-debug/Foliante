@@ -9,6 +9,13 @@ import {
 } from '../api/books';
 import { BookModal } from '../components/BookModal';
 
+function todayAsIsoDate(): string {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
 export function BooksPage() {
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
@@ -71,6 +78,16 @@ export function BooksPage() {
     await reload();
   }
 
+  async function handleToggleFinished(book: Book) {
+    const finishedAt = book.finishedAt ? null : todayAsIsoDate();
+    const result = await updateBook(book.id, { finishedAt });
+    if (!result.ok) {
+      setErrors(result.errors);
+      return;
+    }
+    await reload();
+  }
+
   return (
     <main>
       <h1>Biblioteca</h1>
@@ -98,6 +115,9 @@ export function BooksPage() {
         {books.map((book) => (
           <li key={book.id}>
             {book.title} - {book.isbn}{' '}
+            <button type="button" onClick={() => handleToggleFinished(book)}>
+              {book.finishedAt ? 'Desmarcar' : 'Marcar terminado'}
+            </button>{' '}
             <button type="button" onClick={() => openEdit(book)}>
               Editar
             </button>
