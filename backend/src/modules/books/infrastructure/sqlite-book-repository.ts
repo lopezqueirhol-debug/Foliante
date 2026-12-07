@@ -1,6 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite';
 import type { Book, FinishedByMonth, NewBook } from '../domain/book';
-import type { BookChanges, BookRepository } from '../domain/book-repository';
+import type { BookChanges, BookFilters, BookRepository } from '../domain/book-repository';
 
 interface BookRow {
   id: number;
@@ -48,10 +48,12 @@ export class SqliteBookRepository implements BookRepository {
     return this.toBook(row);
   }
 
-  findAll(userId: number): Book[] {
-    const rows = this.db
-      .prepare('SELECT * FROM books WHERE user_id = ? ORDER BY id ASC')
-      .all(userId) as unknown as BookRow[];
+  findAll(userId: number, _filters: BookFilters = {}): Book[] {
+    const conditions: string[] = ['user_id = ?'];
+    const params: Array<string | number> = [userId];
+
+    const sql = `SELECT * FROM books WHERE ${conditions.join(' AND ')} ORDER BY id ASC`;
+    const rows = this.db.prepare(sql).all(...params) as unknown as BookRow[];
 
     return rows.map((row) => this.toBook(row));
   }
