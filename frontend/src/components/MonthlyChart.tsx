@@ -13,9 +13,21 @@ export function MonthlyChart({ data }: MonthlyChartProps) {
       {
         label: 'Libros terminados',
         data: data.map((item) => item.count),
+        backgroundColor: '#3d4b3e',
       },
     ],
   };
 
-  return <Bar data={chartData} />;
+  const options = {
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: {
+          stepSize: 1,
+        },
+      },
+    },
+  };
+
+  return <Bar data={chartData} options={options} />;
 }
