@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { listBooks, type Book } from '../api/books';
 import { StatCard } from '../components/StatCard';
-import { countTotal, countFinished } from '../stats/book-totals';
+import { countTotal, countFinished, groupFinishedByYear } from '../stats/book-totals';
 import { getFinishedByMonth, type FinishedByMonth } from '../api/stats';
 import { MonthlyChart } from '../components/MonthlyChart';
+import { YearlyChart } from '../components/YearlyChart';
 
 export function DashboardPage() {
   const navigate = useNavigate();
@@ -82,6 +83,18 @@ export function DashboardPage() {
 
         {monthly.length > 0 && <MonthlyChart data={monthly} />}
       </div>
+
+      {!loading && errors.length === 0 && (
+        <div>
+          <h2>Libros terminados por año</h2>
+
+          {groupFinishedByYear(books).length === 0 ? (
+            <p>Aun no tienes libros terminados.</p>
+          ) : (
+            <YearlyChart data={groupFinishedByYear(books)} />
+          )}
+        </div>
+      )}
     </section>
   );
 }
