@@ -3,6 +3,7 @@ export interface Book {
   readonly userId: number;
   title: string;
   isbn: string;
+  author: string | null;
   publishedYear: number | null;
   available: boolean;
   isFavorite: boolean;

@@ -95,10 +95,19 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
       return res.status(400).json({ errors: ['El favorito debe ser verdadero o falso.'] });
     }
 
+    if (
+      req.body.author !== undefined &&
+      req.body.author !== null &&
+      typeof req.body.author !== 'string'
+    ) {
+      return res.status(400).json({ errors: ['El autor debe ser texto.'] });
+    }
+
     const newBook = {
       userId: req.userId!,
       title: req.body.title,
       isbn: req.body.isbn,
+      author: req.body.author ?? null,
       publishedYear: req.body.publishedYear ?? null,
       available: req.body.available ?? true,
       finishedAt: req.body.finishedAt ?? null,
@@ -169,6 +178,12 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
     }
     if (req.body.isbn !== undefined) {
       changes.isbn = req.body.isbn;
+    }
+    if (req.body.author !== undefined) {
+      if (req.body.author !== null && typeof req.body.author !== 'string') {
+        return res.status(400).json({ errors: ['El autor debe ser texto.'] });
+      }
+      changes.author = req.body.author;
     }
     if (req.body.publishedYear !== undefined) {
       changes.publishedYear = req.body.publishedYear;

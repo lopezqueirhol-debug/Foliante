@@ -10,6 +10,7 @@ interface BookModalProps {
 export function BookModal({ book, onSave, onClose }: BookModalProps) {
   const [title, setTitle] = useState(book?.title ?? '');
   const [isbn, setIsbn] = useState(book?.isbn ?? '');
+  const [author, setAuthor] = useState(book?.author ?? '');
   const [publishedYear, setPublishedYear] = useState(book?.publishedYear?.toString() ?? '');
 
   const [finishedAt, setFinishedAt] = useState(book?.finishedAt ?? '');
@@ -28,6 +29,7 @@ export function BookModal({ book, onSave, onClose }: BookModalProps) {
     const serverErrors = await onSave({
       title: title.trim(),
       isbn: isbn.trim(),
+      author: author.trim() || null,
       publishedYear: publishedYear ? Number(publishedYear) : null,
       finishedAt: finishedAt || null,
     });
@@ -50,6 +52,11 @@ export function BookModal({ book, onSave, onClose }: BookModalProps) {
         <label>
           ISBN
           <input value={isbn} onChange={(event) => setIsbn(event.target.value)} />
+        </label>
+
+        <label>
+          Autor
+          <input value={author} onChange={(event) => setAuthor(event.target.value)} />
         </label>
 
         <label>

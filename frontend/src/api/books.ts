@@ -5,6 +5,7 @@ export interface Book {
   userId: number;
   title: string;
   isbn: string;
+  author: string | null;
   publishedYear: number | null;
   available: boolean;
   isFavorite: boolean;
@@ -25,6 +26,7 @@ export interface BookFilters {
 export interface BookFormData {
   title: string;
   isbn: string;
+  author: string | null;
   publishedYear: number | null;
   finishedAt: string | null;
 }

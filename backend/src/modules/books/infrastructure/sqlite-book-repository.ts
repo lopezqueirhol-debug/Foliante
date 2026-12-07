@@ -13,6 +13,7 @@ interface BookRow {
   user_id: number;
   title: string;
   isbn: string;
+  author: string | null;
   published_year: number | null;
   available: number;
   finished_at: string | null;
@@ -31,13 +32,14 @@ export class SqliteBookRepository implements BookRepository {
   create(newBook: NewBook): Book {
     const result = this.db
       .prepare(
-        `INSERT INTO books (user_id, title, isbn, published_year, available, finished_at, is_favorite)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO books (user_id, title, isbn, author, published_year, available, finished_at, is_favorite)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         newBook.userId,
         newBook.title,
         newBook.isbn,
+        newBook.author,
         newBook.publishedYear,
         newBook.available ? 1 : 0,
         newBook.finishedAt,
@@ -104,6 +106,10 @@ export class SqliteBookRepository implements BookRepository {
       assignments.push('isbn = ?');
       params.push(changes.isbn);
     }
+    if (changes.author !== undefined) {
+      assignments.push('author = ?');
+      params.push(changes.author);
+    }
     if (changes.publishedYear !== undefined) {
       assignments.push('published_year = ?');
       params.push(changes.publishedYear);
@@ -162,6 +168,7 @@ export class SqliteBookRepository implements BookRepository {
       userId: row.user_id,
       title: row.title,
       isbn: row.isbn,
+      author: row.author,
       publishedYear: row.published_year,
       available: row.available === 1,
       finishedAt: row.finished_at,
