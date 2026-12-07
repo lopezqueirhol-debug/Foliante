@@ -29,6 +29,7 @@ export function BooksPage() {
   const [editing, setEditing] = useState<Book | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null);
   const [filters, setFilters] = useState<BookFilters>({});
+  const [searchInput, setSearchInput] = useState('');
 
   async function reload() {
     const result = await listBooks(filters);
@@ -47,6 +48,18 @@ export function BooksPage() {
   useEffect(() => {
     void reload();
   }, [filters]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setFilters((current) => {
+        const { search: _previous, ...rest } = current;
+        const trimmed = searchInput.trim();
+        return trimmed ? { ...rest, search: trimmed } : rest;
+      });
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [searchInput]);
 
   async function handleCreate(data: BookFormData): Promise<string[]> {
     const result = await createBook(data);
@@ -134,7 +147,12 @@ export function BooksPage() {
         Nuevo libro
       </button>
 
-      <FilterBar filters={filters} onChange={setFilters} />
+      <FilterBar
+        filters={filters}
+        searchInput={searchInput}
+        onSearchInput={setSearchInput}
+        onChange={setFilters}
+      />
 
       {modalOpen && (
         <BookModal

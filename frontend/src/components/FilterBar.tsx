@@ -2,10 +2,12 @@ import type { BookFilters, BookSort, BookStatus } from '../api/books';
 
 interface FilterBarProps {
   filters: BookFilters;
+  searchInput: string;
+  onSearchInput: (value: string) => void;
   onChange: (next: BookFilters) => void;
 }
 
-export function FilterBar({ filters, onChange }: FilterBarProps) {
+export function FilterBar({ filters, searchInput, onSearchInput, onChange }: FilterBarProps) {
   function handleStatusChange(value: string) {
     const { status: _removed, ...rest } = filters;
     if (value === '') {
@@ -24,15 +26,6 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
     onChange({ ...rest, favorite: true });
   }
 
-  function handleSearchChange(value: string) {
-    const { search: _removed, ...rest } = filters;
-    if (value === '') {
-      onChange(rest);
-      return;
-    }
-    onChange({ ...rest, search: value });
-  }
-
   function handleSortChange(value: string) {
     const { sort: _removed, ...rest } = filters;
     if (value === '') {
@@ -49,8 +42,8 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
         <input
           type="search"
           placeholder="Buscar por titulo..."
-          value={filters.search ?? ''}
-          onChange={(event) => handleSearchChange(event.target.value)}
+          value={searchInput}
+          onChange={(event) => onSearchInput(event.target.value)}
         />
       </label>
 
