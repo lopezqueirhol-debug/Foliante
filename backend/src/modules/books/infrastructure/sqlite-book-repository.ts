@@ -48,9 +48,15 @@ export class SqliteBookRepository implements BookRepository {
     return this.toBook(row);
   }
 
-  findAll(userId: number, _filters: BookFilters = {}): Book[] {
+  findAll(userId: number, filters: BookFilters = {}): Book[] {
     const conditions: string[] = ['user_id = ?'];
     const params: Array<string | number> = [userId];
+
+    if (filters.status === 'terminado') {
+      conditions.push('finished_at IS NOT NULL');
+    } else if (filters.status === 'pendiente') {
+      conditions.push('finished_at IS NULL');
+    }
 
     const sql = `SELECT * FROM books WHERE ${conditions.join(' AND ')} ORDER BY id ASC`;
     const rows = this.db.prepare(sql).all(...params) as unknown as BookRow[];
