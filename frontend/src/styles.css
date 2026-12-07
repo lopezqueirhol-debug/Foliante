@@ -205,6 +205,39 @@ h2 {
   color: var(--color-muted);
 }
 
+.reading-progress {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.reading-progress-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.reading-progress small {
+  color: var(--color-muted);
+}
+
+.progress-track {
+  height: 10px;
+  overflow: hidden;
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #16a34a;
+  border-radius: inherit;
+}
+
 nav a.active {
   font-weight: 700;
   text-decoration: underline;
