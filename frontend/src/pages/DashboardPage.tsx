@@ -2,9 +2,16 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { listBooks, type Book } from '../api/books';
 import { StatCard } from '../components/StatCard';
-import { countTotal, countFinished, groupFinishedByYear } from '../stats/book-totals';
+import {
+  countTotal,
+  countFinished,
+  countFavorites,
+  groupFinishedByYear,
+} from '../stats/book-totals';
 import { getFinishedByMonth, type FinishedByMonth } from '../api/stats';
+import { FavoritesChart } from '../components/FavoritesChart';
 import { MonthlyChart } from '../components/MonthlyChart';
+import { ReadingProgress } from '../components/ReadingProgress';
 import { YearlyChart } from '../components/YearlyChart';
 
 export function DashboardPage() {
@@ -69,6 +76,23 @@ export function DashboardPage() {
         <div>
           <StatCard title="Libros" value={countTotal(books)} />
           <StatCard title="Terminados" value={countFinished(books)} />
+          <StatCard title="Favoritos" value={countFavorites(books)} />
+        </div>
+      )}
+
+      {!loading && errors.length === 0 && countTotal(books) > 0 && (
+        <ReadingProgress finished={countFinished(books)} total={countTotal(books)} />
+      )}
+
+      {!loading && errors.length === 0 && (
+        <div>
+          <h2>Favoritos vs resto</h2>
+
+          {countTotal(books) === 0 ? (
+            <p className="chart-empty">Aun no tienes libros.</p>
+          ) : (
+            <FavoritesChart favorites={countFavorites(books)} total={countTotal(books)} />
+          )}
         </div>
       )}
 

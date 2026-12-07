@@ -10,7 +10,10 @@ import { initDatabase } from '../shared/database';
 
 const DEMO_PASSWORD = 'clave-demo-1234';
 
-type SeedBook = Omit<NewBook, 'userId' | 'available'>;
+type SeedBook = Omit<NewBook, 'userId' | 'available' | 'isFavorite' | 'author'> & {
+  isFavorite?: boolean;
+  author?: string | null;
+};
 
 interface SeedUser {
   email: string;
@@ -32,6 +35,7 @@ const SEED_USERS: SeedUser[] = [
         isbn: '9780132350884',
         publishedYear: 2008,
         finishedAt: '2026-02-10',
+        isFavorite: true,
       },
       {
         title: 'The Pragmatic Programmer',
@@ -49,6 +53,7 @@ const SEED_USERS: SeedUser[] = [
         isbn: '9780201633610',
         publishedYear: 1994,
         finishedAt: '2026-03-05',
+        isFavorite: true,
       },
       {
         title: 'Introduction to Algorithms',
@@ -112,6 +117,8 @@ async function main(): Promise<void> {
           ...seedBook,
           userId: user.id,
           available: true,
+          isFavorite: seedBook.isFavorite ?? false,
+          author: seedBook.author ?? null,
         });
 
         if (!result.ok) {

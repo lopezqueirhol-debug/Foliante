@@ -1,5 +1,11 @@
 import { Router } from 'express';
-import { BookChanges, BookRepository } from '../domain/book-repository';
+import {
+  BookChanges,
+  BookRepository,
+  type BookFilters,
+  type BookSort,
+  type BookStatus,
+} from '../domain/book-repository';
 import type { TokenService } from '../../users/domain/token-service';
 import { createAuthMiddleware } from '../../users/http/auth-middleware';
 import {
@@ -27,6 +33,53 @@ function parseBookId(raw: string): number | null {
 
 const INVALID_ID_MESSAGE = 'El id debe ser un entero positivo.';
 const INVALID_BODY_MESSAGE = 'El cuerpo debe estar en formato JSON.';
+const STATUS_VALUES: readonly string[] = ['terminado', 'pendiente'];
+const SORT_VALUES: readonly string[] = ['title', 'published_year', 'finished_at'];
+
+type ListFiltersResult = { ok: true; filters: BookFilters } | { ok: false; message: string };
+
+function parseListFilters(query: Record<string, unknown>): ListFiltersResult {
+  const filters: BookFilters = {};
+  const { status, favorite } = query;
+
+  if (status !== undefined) {
+    if (typeof status !== 'string' || !STATUS_VALUES.includes(status)) {
+      return { ok: false, message: 'El estado debe ser terminado o pendiente.' };
+    }
+    filters.status = status as BookStatus;
+  }
+
+  if (favorite !== undefined) {
+    if (favorite !== 'true' && favorite !== 'false') {
+      return { ok: false, message: 'El filtro de favorito debe ser true o false.' };
+    }
+    filters.favorite = favorite === 'true';
+  }
+
+  const { search, sort } = query;
+
+  if (search !== undefined) {
+    if (typeof search !== 'string' || search.trim().length > 100) {
+      return { ok: false, message: 'La busqueda no puede tener mas de 100 caracteres.' };
+    }
+    const trimmed = search.trim();
+    if (trimmed) {
+      filters.search = trimmed;
+    }
+  }
+
+  if (sort !== undefined) {
+    if (typeof sort !== 'string' || !SORT_VALUES.includes(sort)) {
+      return {
+        ok: false,
+        message: 'El orden debe ser title, published_year o finished_at.',
+      };
+    }
+    filters.sort = sort as BookSort;
+  }
+
+  return { ok: true, filters };
+}
 
 export function createBooksRouter(repository: BookRepository, tokenService: TokenService) {
   const router = Router();
@@ -38,13 +91,27 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
       return res.status(400).json({ errors: [INVALID_BODY_MESSAGE] });
     }
 
+    if (req.body.isFavorite !== undefined && typeof req.body.isFavorite !== 'boolean') {
+      return res.status(400).json({ errors: ['El favorito debe ser verdadero o falso.'] });
+    }
+
+    if (
+      req.body.author !== undefined &&
+      req.body.author !== null &&
+      typeof req.body.author !== 'string'
+    ) {
+      return res.status(400).json({ errors: ['El autor debe ser texto.'] });
+    }
+
     const newBook = {
       userId: req.userId!,
       title: req.body.title,
       isbn: req.body.isbn,
+      author: req.body.author ?? null,
       publishedYear: req.body.publishedYear ?? null,
       available: req.body.available ?? true,
       finishedAt: req.body.finishedAt ?? null,
+      isFavorite: req.body.isFavorite ?? false,
     };
 
     const result = createBook(repository, newBook);
@@ -59,7 +126,12 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
   });
 
   router.get('/books', (req, res) => {
-    const books = listBooks(repository, req.userId!);
+    const parsed = parseListFilters(req.query);
+    if (!parsed.ok) {
+      return res.status(400).json({ errors: [parsed.message] });
+    }
+
+    const books = listBooks(repository, req.userId!, parsed.filters);
     const response = okResponse(books);
     return res.status(response.status).json(response.body);
   });
@@ -107,6 +179,12 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
     if (req.body.isbn !== undefined) {
       changes.isbn = req.body.isbn;
     }
+    if (req.body.author !== undefined) {
+      if (req.body.author !== null && typeof req.body.author !== 'string') {
+        return res.status(400).json({ errors: ['El autor debe ser texto.'] });
+      }
+      changes.author = req.body.author;
+    }
     if (req.body.publishedYear !== undefined) {
       changes.publishedYear = req.body.publishedYear;
     }
@@ -115,6 +193,12 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
     }
     if (req.body.finishedAt !== undefined) {
       changes.finishedAt = req.body.finishedAt;
+    }
+    if (req.body.isFavorite !== undefined) {
+      if (typeof req.body.isFavorite !== 'boolean') {
+        return res.status(400).json({ errors: ['El favorito debe ser verdadero o falso.'] });
+      }
+      changes.isFavorite = req.body.isFavorite;
     }
 
     const result = updateBook(repository, id, req.userId!, changes);

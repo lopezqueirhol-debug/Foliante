@@ -1,15 +1,23 @@
 import type { DatabaseSync } from 'node:sqlite';
 import type { Book, FinishedByMonth, NewBook } from '../domain/book';
-import type { BookChanges, BookRepository } from '../domain/book-repository';
+import type { BookChanges, BookFilters, BookRepository, BookSort } from '../domain/book-repository';
+
+const SORT_COLUMNS: Record<BookSort, string> = {
+  title: 'title',
+  published_year: 'published_year',
+  finished_at: 'finished_at',
+};
 
 interface BookRow {
   id: number;
   user_id: number;
   title: string;
   isbn: string;
+  author: string | null;
   published_year: number | null;
   available: number;
   finished_at: string | null;
+  is_favorite: number;
   created_at: string;
 }
 
@@ -24,16 +32,18 @@ export class SqliteBookRepository implements BookRepository {
   create(newBook: NewBook): Book {
     const result = this.db
       .prepare(
-        `INSERT INTO books (user_id, title, isbn, published_year, available, finished_at)
-         VALUES (?, ?, ?, ?, ?, ?)`
+        `INSERT INTO books (user_id, title, isbn, author, published_year, available, finished_at, is_favorite)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         newBook.userId,
         newBook.title,
         newBook.isbn,
+        newBook.author,
         newBook.publishedYear,
         newBook.available ? 1 : 0,
-        newBook.finishedAt
+        newBook.finishedAt,
+        newBook.isFavorite ? 1 : 0
       );
 
     const row = this.db
@@ -46,10 +56,28 @@ export class SqliteBookRepository implements BookRepository {
     return this.toBook(row);
   }
 
-  findAll(userId: number): Book[] {
-    const rows = this.db
-      .prepare('SELECT * FROM books WHERE user_id = ? ORDER BY id ASC')
-      .all(userId) as unknown as BookRow[];
+  findAll(userId: number, filters: BookFilters = {}): Book[] {
+    const conditions: string[] = ['user_id = ?'];
+    const params: Array<string | number> = [userId];
+
+    if (filters.status === 'terminado') {
+      conditions.push('finished_at IS NOT NULL');
+    } else if (filters.status === 'pendiente') {
+      conditions.push('finished_at IS NULL');
+    }
+    if (filters.favorite !== undefined) {
+      conditions.push('is_favorite = ?');
+      params.push(filters.favorite ? 1 : 0);
+    }
+    if (filters.search) {
+      const escaped = filters.search.toLowerCase().replace(/[\\%_]/g, (char) => `\\${char}`);
+      conditions.push("LOWER(title) LIKE ? ESCAPE '\\'");
+      params.push(`%${escaped}%`);
+    }
+
+    const orderBy = SORT_COLUMNS[filters.sort ?? 'title'];
+    const sql = `SELECT * FROM books WHERE ${conditions.join(' AND ')} ORDER BY ${orderBy} ASC, id ASC`;
+    const rows = this.db.prepare(sql).all(...params) as unknown as BookRow[];
 
     return rows.map((row) => this.toBook(row));
   }
@@ -78,6 +106,10 @@ export class SqliteBookRepository implements BookRepository {
       assignments.push('isbn = ?');
       params.push(changes.isbn);
     }
+    if (changes.author !== undefined) {
+      assignments.push('author = ?');
+      params.push(changes.author);
+    }
     if (changes.publishedYear !== undefined) {
       assignments.push('published_year = ?');
       params.push(changes.publishedYear);
@@ -89,6 +121,10 @@ export class SqliteBookRepository implements BookRepository {
     if (changes.finishedAt !== undefined) {
       assignments.push('finished_at = ?');
       params.push(changes.finishedAt);
+    }
+    if (changes.isFavorite !== undefined) {
+      assignments.push('is_favorite = ?');
+      params.push(changes.isFavorite ? 1 : 0);
     }
 
     if (assignments.length === 0) {
@@ -132,9 +168,11 @@ export class SqliteBookRepository implements BookRepository {
       userId: row.user_id,
       title: row.title,
       isbn: row.isbn,
+      author: row.author,
       publishedYear: row.published_year,
       available: row.available === 1,
       finishedAt: row.finished_at,
+      isFavorite: row.is_favorite === 1,
       createdAt: row.created_at,
     };
   }

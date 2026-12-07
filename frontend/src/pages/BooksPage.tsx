@@ -4,11 +4,14 @@ import {
   createBook,
   deleteBook,
   listBooks,
+  toggleFavorite,
   updateBook,
   type Book,
+  type BookFilters,
   type BookFormData,
 } from '../api/books';
 import { BookModal } from '../components/BookModal';
+import { FilterBar } from '../components/FilterBar';
 
 function todayAsIsoDate(): string {
   const now = new Date();
@@ -25,9 +28,11 @@ export function BooksPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Book | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null);
+  const [filters, setFilters] = useState<BookFilters>({});
+  const [searchInput, setSearchInput] = useState('');
 
   async function reload() {
-    const result = await listBooks();
+    const result = await listBooks(filters);
     if (result.ok) {
       setBooks(result.data);
       setErrors([]);
@@ -42,7 +47,19 @@ export function BooksPage() {
 
   useEffect(() => {
     void reload();
-  }, []);
+  }, [filters]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setFilters((current) => {
+        const { search: _previous, ...rest } = current;
+        const trimmed = searchInput.trim();
+        return trimmed ? { ...rest, search: trimmed } : rest;
+      });
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [searchInput]);
 
   async function handleCreate(data: BookFormData): Promise<string[]> {
     const result = await createBook(data);
@@ -109,6 +126,21 @@ export function BooksPage() {
     await reload();
   }
 
+  async function handleToggleFavorite(book: Book) {
+    const result = await toggleFavorite(book.id, !book.isFavorite);
+    if (!result.ok) {
+      if (result.status === 401) {
+        navigate('/login', { replace: true });
+        return;
+      }
+      setErrors(result.errors);
+      return;
+    }
+    await reload();
+  }
+
+  const hasActiveFilters = Object.keys(filters).length > 0;
+
   return (
     <section>
       <h1>Biblioteca</h1>
@@ -116,6 +148,13 @@ export function BooksPage() {
       <button type="button" onClick={() => setModalOpen(true)}>
         Nuevo libro
       </button>
+
+      <FilterBar
+        filters={filters}
+        searchInput={searchInput}
+        onSearchInput={setSearchInput}
+        onChange={setFilters}
+      />
 
       {modalOpen && (
         <BookModal
@@ -130,12 +169,22 @@ export function BooksPage() {
 
       {loading && <p>Cargando libros...</p>}
       {errors.length > 0 && <p role="alert">{errors.join(' ')}</p>}
-      {!loading && errors.length === 0 && books.length === 0 && <p>Aun no tienes libros.</p>}
+      {!loading && errors.length === 0 && books.length === 0 && (
+        <p>
+          {hasActiveFilters
+            ? 'No se encontraron libros con los filtros actuales.'
+            : 'Aun no tienes libros.'}
+        </p>
+      )}
 
       <ul>
         {books.map((book) => (
           <li key={book.id}>
-            {book.title} - {book.isbn}{' '}
+            {book.title} - {book.isbn}
+            {book.author ? ` - ${book.author}` : ''}{' '}
+            <button type="button" onClick={() => handleToggleFavorite(book)}>
+              {book.isFavorite ? 'Quitar favorito' : 'Favorito'}
+            </button>{' '}
             <button type="button" onClick={() => handleToggleFinished(book)}>
               {book.finishedAt ? 'Desmarcar' : 'Marcar terminado'}
             </button>{' '}
