@@ -61,6 +61,11 @@ export class SqliteBookRepository implements BookRepository {
       conditions.push('is_favorite = ?');
       params.push(filters.favorite ? 1 : 0);
     }
+    if (filters.search) {
+      const escaped = filters.search.toLowerCase().replace(/[\\%_]/g, (char) => `\\${char}`);
+      conditions.push("LOWER(title) LIKE ? ESCAPE '\\'");
+      params.push(`%${escaped}%`);
+    }
 
     const sql = `SELECT * FROM books WHERE ${conditions.join(' AND ')} ORDER BY id ASC`;
     const rows = this.db.prepare(sql).all(...params) as unknown as BookRow[];
