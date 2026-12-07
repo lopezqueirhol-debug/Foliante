@@ -19,6 +19,7 @@ export function initDatabase(dbPath: string): DatabaseSync {
             user_id INTEGER NOT NULL REFERENCES users(id),
             title TEXT NOT NULL,
             isbn TEXT NOT NULL,
+            author TEXT,
             published_year INTEGER,
             available INTEGER NOT NULL DEFAULT 1,
             finished_at TEXT,
