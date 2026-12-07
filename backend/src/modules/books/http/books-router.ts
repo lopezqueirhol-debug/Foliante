@@ -38,6 +38,10 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
       return res.status(400).json({ errors: [INVALID_BODY_MESSAGE] });
     }
 
+    if (req.body.isFavorite !== undefined && typeof req.body.isFavorite !== 'boolean') {
+      return res.status(400).json({ errors: ['El favorito debe ser verdadero o falso.'] });
+    }
+
     const newBook = {
       userId: req.userId!,
       title: req.body.title,
@@ -45,7 +49,7 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
       publishedYear: req.body.publishedYear ?? null,
       available: req.body.available ?? true,
       finishedAt: req.body.finishedAt ?? null,
-      isFavorite: false,
+      isFavorite: req.body.isFavorite ?? false,
     };
 
     const result = createBook(repository, newBook);
@@ -116,6 +120,12 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
     }
     if (req.body.finishedAt !== undefined) {
       changes.finishedAt = req.body.finishedAt;
+    }
+    if (req.body.isFavorite !== undefined) {
+      if (typeof req.body.isFavorite !== 'boolean') {
+        return res.status(400).json({ errors: ['El favorito debe ser verdadero o falso.'] });
+      }
+      changes.isFavorite = req.body.isFavorite;
     }
 
     const result = updateBook(repository, id, req.userId!, changes);
