@@ -110,7 +110,7 @@ export function BooksPage() {
   }
 
   return (
-    <main>
+    <section>
       <h1>Biblioteca</h1>
 
       <button type="button" onClick={() => setModalOpen(true)}>
@@ -159,6 +159,6 @@ export function BooksPage() {
           </li>
         ))}
       </ul>
-    </main>
+    </section>
   );
 }

@@ -204,3 +204,8 @@ h2 {
 .chart-empty {
   color: var(--color-muted);
 }
+
+nav a.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
