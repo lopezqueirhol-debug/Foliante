@@ -24,8 +24,27 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
     onChange({ ...rest, favorite: true });
   }
 
+  function handleSearchChange(value: string) {
+    const { search: _removed, ...rest } = filters;
+    if (value === '') {
+      onChange(rest);
+      return;
+    }
+    onChange({ ...rest, search: value });
+  }
+
   return (
     <div>
+      <label>
+        Buscar
+        <input
+          type="search"
+          placeholder="Buscar por titulo..."
+          value={filters.search ?? ''}
+          onChange={(event) => handleSearchChange(event.target.value)}
+        />
+      </label>
+
       <label>
         Estado
         <select
