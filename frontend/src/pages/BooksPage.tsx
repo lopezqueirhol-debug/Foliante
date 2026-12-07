@@ -4,6 +4,7 @@ import {
   createBook,
   deleteBook,
   listBooks,
+  toggleFavorite,
   updateBook,
   type Book,
   type BookFormData,
@@ -109,6 +110,19 @@ export function BooksPage() {
     await reload();
   }
 
+  async function handleToggleFavorite(book: Book) {
+    const result = await toggleFavorite(book.id, !book.isFavorite);
+    if (!result.ok) {
+      if (result.status === 401) {
+        navigate('/login', { replace: true });
+        return;
+      }
+      setErrors(result.errors);
+      return;
+    }
+    await reload();
+  }
+
   return (
     <section>
       <h1>Biblioteca</h1>
@@ -136,6 +150,9 @@ export function BooksPage() {
         {books.map((book) => (
           <li key={book.id}>
             {book.title} - {book.isbn}{' '}
+            <button type="button" onClick={() => handleToggleFavorite(book)}>
+              {book.isFavorite ? 'Quitar favorito' : 'Favorito'}
+            </button>{' '}
             <button type="button" onClick={() => handleToggleFinished(book)}>
               {book.finishedAt ? 'Desmarcar' : 'Marcar terminado'}
             </button>{' '}
