@@ -92,6 +92,10 @@ export class SqliteBookRepository implements BookRepository {
       assignments.push('finished_at = ?');
       params.push(changes.finishedAt);
     }
+    if (changes.isFavorite !== undefined) {
+      assignments.push('is_favorite = ?');
+      params.push(changes.isFavorite ? 1 : 0);
+    }
 
     if (assignments.length === 0) {
       return this.findById(id, userId);
