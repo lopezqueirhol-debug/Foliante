@@ -7,9 +7,11 @@ import {
   toggleFavorite,
   updateBook,
   type Book,
+  type BookFilters,
   type BookFormData,
 } from '../api/books';
 import { BookModal } from '../components/BookModal';
+import { FilterBar } from '../components/FilterBar';
 
 function todayAsIsoDate(): string {
   const now = new Date();
@@ -26,9 +28,10 @@ export function BooksPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Book | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null);
+  const [filters, setFilters] = useState<BookFilters>({});
 
   async function reload() {
-    const result = await listBooks();
+    const result = await listBooks(filters);
     if (result.ok) {
       setBooks(result.data);
       setErrors([]);
@@ -43,7 +46,7 @@ export function BooksPage() {
 
   useEffect(() => {
     void reload();
-  }, []);
+  }, [filters]);
 
   async function handleCreate(data: BookFormData): Promise<string[]> {
     const result = await createBook(data);
@@ -130,6 +133,8 @@ export function BooksPage() {
       <button type="button" onClick={() => setModalOpen(true)}>
         Nuevo libro
       </button>
+
+      <FilterBar filters={filters} onChange={setFilters} />
 
       {modalOpen && (
         <BookModal
