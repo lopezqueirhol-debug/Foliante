@@ -1,5 +1,10 @@
 import { Router } from 'express';
-import { BookChanges, BookRepository } from '../domain/book-repository';
+import {
+  BookChanges,
+  BookRepository,
+  type BookFilters,
+  type BookStatus,
+} from '../domain/book-repository';
 import type { TokenService } from '../../users/domain/token-service';
 import { createAuthMiddleware } from '../../users/http/auth-middleware';
 import {
@@ -27,6 +32,30 @@ function parseBookId(raw: string): number | null {
 
 const INVALID_ID_MESSAGE = 'El id debe ser un entero positivo.';
 const INVALID_BODY_MESSAGE = 'El cuerpo debe estar en formato JSON.';
+const STATUS_VALUES: readonly string[] = ['terminado', 'pendiente'];
+
+type ListFiltersResult = { ok: true; filters: BookFilters } | { ok: false; message: string };
+
+function parseListFilters(query: Record<string, unknown>): ListFiltersResult {
+  const filters: BookFilters = {};
+  const { status, favorite } = query;
+
+  if (status !== undefined) {
+    if (typeof status !== 'string' || !STATUS_VALUES.includes(status)) {
+      return { ok: false, message: 'El estado debe ser terminado o pendiente.' };
+    }
+    filters.status = status as BookStatus;
+  }
+
+  if (favorite !== undefined) {
+    if (favorite !== 'true' && favorite !== 'false') {
+      return { ok: false, message: 'El filtro de favorito debe ser true o false.' };
+    }
+    filters.favorite = favorite === 'true';
+  }
+
+  return { ok: true, filters };
+}
 
 export function createBooksRouter(repository: BookRepository, tokenService: TokenService) {
   const router = Router();
@@ -64,7 +93,12 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
   });
 
   router.get('/books', (req, res) => {
-    const books = listBooks(repository, req.userId!);
+    const parsed = parseListFilters(req.query);
+    if (!parsed.ok) {
+      return res.status(400).json({ errors: [parsed.message] });
+    }
+
+    const books = listBooks(repository, req.userId!, parsed.filters);
     const response = okResponse(books);
     return res.status(response.status).json(response.body);
   });
