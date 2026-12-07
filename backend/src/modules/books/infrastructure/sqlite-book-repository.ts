@@ -10,6 +10,7 @@ interface BookRow {
   published_year: number | null;
   available: number;
   finished_at: string | null;
+  is_favorite: number;
   created_at: string;
 }
 
@@ -24,8 +25,8 @@ export class SqliteBookRepository implements BookRepository {
   create(newBook: NewBook): Book {
     const result = this.db
       .prepare(
-        `INSERT INTO books (user_id, title, isbn, published_year, available, finished_at)
-         VALUES (?, ?, ?, ?, ?, ?)`
+        `INSERT INTO books (user_id, title, isbn, published_year, available, finished_at, is_favorite)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         newBook.userId,
@@ -33,7 +34,8 @@ export class SqliteBookRepository implements BookRepository {
         newBook.isbn,
         newBook.publishedYear,
         newBook.available ? 1 : 0,
-        newBook.finishedAt
+        newBook.finishedAt,
+        newBook.isFavorite ? 1 : 0
       );
 
     const row = this.db
@@ -135,6 +137,7 @@ export class SqliteBookRepository implements BookRepository {
       publishedYear: row.published_year,
       available: row.available === 1,
       finishedAt: row.finished_at,
+      isFavorite: row.is_favorite === 1,
       createdAt: row.created_at,
     };
   }

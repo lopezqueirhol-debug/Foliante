@@ -45,6 +45,7 @@ export function createBooksRouter(repository: BookRepository, tokenService: Toke
       publishedYear: req.body.publishedYear ?? null,
       available: req.body.available ?? true,
       finishedAt: req.body.finishedAt ?? null,
+      isFavorite: false,
     };
 
     const result = createBook(repository, newBook);

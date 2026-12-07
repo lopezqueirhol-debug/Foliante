@@ -10,7 +10,9 @@ import { initDatabase } from '../shared/database';
 
 const DEMO_PASSWORD = 'clave-demo-1234';
 
-type SeedBook = Omit<NewBook, 'userId' | 'available'>;
+type SeedBook = Omit<NewBook, 'userId' | 'available' | 'isFavorite'> & {
+  isFavorite?: boolean;
+};
 
 interface SeedUser {
   email: string;
@@ -112,6 +114,7 @@ async function main(): Promise<void> {
           ...seedBook,
           userId: user.id,
           available: true,
+          isFavorite: seedBook.isFavorite ?? false,
         });
 
         if (!result.ok) {
