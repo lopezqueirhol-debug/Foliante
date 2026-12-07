@@ -34,6 +34,7 @@ const SEED_USERS: SeedUser[] = [
         isbn: '9780132350884',
         publishedYear: 2008,
         finishedAt: '2026-02-10',
+        isFavorite: true,
       },
       {
         title: 'The Pragmatic Programmer',
@@ -51,6 +52,7 @@ const SEED_USERS: SeedUser[] = [
         isbn: '9780201633610',
         publishedYear: 1994,
         finishedAt: '2026-03-05',
+        isFavorite: true,
       },
       {
         title: 'Introduction to Algorithms',
