@@ -57,6 +57,10 @@ export class SqliteBookRepository implements BookRepository {
     } else if (filters.status === 'pendiente') {
       conditions.push('finished_at IS NULL');
     }
+    if (filters.favorite !== undefined) {
+      conditions.push('is_favorite = ?');
+      params.push(filters.favorite ? 1 : 0);
+    }
 
     const sql = `SELECT * FROM books WHERE ${conditions.join(' AND ')} ORDER BY id ASC`;
     const rows = this.db.prepare(sql).all(...params) as unknown as BookRow[];
