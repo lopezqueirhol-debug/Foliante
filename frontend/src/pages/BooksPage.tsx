@@ -180,7 +180,8 @@ export function BooksPage() {
       <ul>
         {books.map((book) => (
           <li key={book.id}>
-            {book.title} - {book.isbn}{' '}
+            {book.title} - {book.isbn}
+            {book.author ? ` - ${book.author}` : ''}{' '}
             <button type="button" onClick={() => handleToggleFavorite(book)}>
               {book.isFavorite ? 'Quitar favorito' : 'Favorito'}
             </button>{' '}
