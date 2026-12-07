@@ -9,6 +9,7 @@ import {
   groupFinishedByYear,
 } from '../stats/book-totals';
 import { getFinishedByMonth, type FinishedByMonth } from '../api/stats';
+import { FavoritesChart } from '../components/FavoritesChart';
 import { MonthlyChart } from '../components/MonthlyChart';
 import { ReadingProgress } from '../components/ReadingProgress';
 import { YearlyChart } from '../components/YearlyChart';
@@ -81,6 +82,18 @@ export function DashboardPage() {
 
       {!loading && errors.length === 0 && countTotal(books) > 0 && (
         <ReadingProgress finished={countFinished(books)} total={countTotal(books)} />
+      )}
+
+      {!loading && errors.length === 0 && (
+        <div>
+          <h2>Favoritos vs resto</h2>
+
+          {countTotal(books) === 0 ? (
+            <p className="chart-empty">Aun no tienes libros.</p>
+          ) : (
+            <FavoritesChart favorites={countFavorites(books)} total={countTotal(books)} />
+          )}
+        </div>
       )}
 
       <div>
