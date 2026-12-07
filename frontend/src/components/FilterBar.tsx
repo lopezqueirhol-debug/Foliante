@@ -1,4 +1,4 @@
-import type { BookFilters, BookStatus } from '../api/books';
+import type { BookFilters, BookSort, BookStatus } from '../api/books';
 
 interface FilterBarProps {
   filters: BookFilters;
@@ -33,6 +33,15 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
     onChange({ ...rest, search: value });
   }
 
+  function handleSortChange(value: string) {
+    const { sort: _removed, ...rest } = filters;
+    if (value === '') {
+      onChange(rest);
+      return;
+    }
+    onChange({ ...rest, sort: value as BookSort });
+  }
+
   return (
     <div>
       <label>
@@ -64,6 +73,18 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
           onChange={handleFavoriteToggle}
         />
         Solo favoritos
+      </label>
+
+      <label>
+        Ordenar por
+        <select
+          value={filters.sort ?? 'title'}
+          onChange={(event) => handleSortChange(event.target.value)}
+        >
+          <option value="title">Titulo</option>
+          <option value="published_year">Año de publicacion</option>
+          <option value="finished_at">Fecha de termino</option>
+        </select>
       </label>
     </div>
   );
