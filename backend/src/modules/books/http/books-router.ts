@@ -3,6 +3,7 @@ import {
   BookChanges,
   BookRepository,
   type BookFilters,
+  type BookSort,
   type BookStatus,
 } from '../domain/book-repository';
 import type { TokenService } from '../../users/domain/token-service';
@@ -33,6 +34,7 @@ function parseBookId(raw: string): number | null {
 const INVALID_ID_MESSAGE = 'El id debe ser un entero positivo.';
 const INVALID_BODY_MESSAGE = 'El cuerpo debe estar en formato JSON.';
 const STATUS_VALUES: readonly string[] = ['terminado', 'pendiente'];
+const SORT_VALUES: readonly string[] = ['title', 'published_year', 'finished_at'];
 
 type ListFiltersResult = { ok: true; filters: BookFilters } | { ok: false; message: string };
 
@@ -52,6 +54,28 @@ function parseListFilters(query: Record<string, unknown>): ListFiltersResult {
       return { ok: false, message: 'El filtro de favorito debe ser true o false.' };
     }
     filters.favorite = favorite === 'true';
+  }
+
+  const { search, sort } = query;
+
+  if (search !== undefined) {
+    if (typeof search !== 'string' || search.trim().length > 100) {
+      return { ok: false, message: 'La busqueda no puede tener mas de 100 caracteres.' };
+    }
+    const trimmed = search.trim();
+    if (trimmed) {
+      filters.search = trimmed;
+    }
+  }
+
+  if (sort !== undefined) {
+    if (typeof sort !== 'string' || !SORT_VALUES.includes(sort)) {
+      return {
+        ok: false,
+        message: 'El orden debe ser title, published_year o finished_at.',
+      };
+    }
+    filters.sort = sort as BookSort;
   }
 
   return { ok: true, filters };
