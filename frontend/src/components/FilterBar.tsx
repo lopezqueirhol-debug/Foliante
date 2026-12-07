@@ -17,13 +17,13 @@ export function FilterBar({ filters, searchInput, onSearchInput, onChange }: Fil
     onChange({ ...rest, status: value as BookStatus });
   }
 
-  function handleFavoriteToggle() {
+  function handleFavoriteChange(value: string) {
     const { favorite: _removed, ...rest } = filters;
-    if (filters.favorite) {
+    if (value === '') {
       onChange(rest);
       return;
     }
-    onChange({ ...rest, favorite: true });
+    onChange({ ...rest, favorite: value === 'true' });
   }
 
   function handleSortChange(value: string) {
@@ -60,12 +60,15 @@ export function FilterBar({ filters, searchInput, onSearchInput, onChange }: Fil
       </label>
 
       <label>
-        <input
-          type="checkbox"
-          checked={filters.favorite === true}
-          onChange={handleFavoriteToggle}
-        />
-        Solo favoritos
+        Favorito
+        <select
+          value={filters.favorite === undefined ? '' : String(filters.favorite)}
+          onChange={(event) => handleFavoriteChange(event.target.value)}
+        >
+          <option value="">Todos</option>
+          <option value="true">Solo favoritos</option>
+          <option value="false">No favoritos</option>
+        </select>
       </label>
 
       <label>
