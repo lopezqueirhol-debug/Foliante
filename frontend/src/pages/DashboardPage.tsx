@@ -10,6 +10,7 @@ import {
 } from '../stats/book-totals';
 import { getFinishedByMonth, type FinishedByMonth } from '../api/stats';
 import { MonthlyChart } from '../components/MonthlyChart';
+import { ReadingProgress } from '../components/ReadingProgress';
 import { YearlyChart } from '../components/YearlyChart';
 
 export function DashboardPage() {
@@ -76,6 +77,10 @@ export function DashboardPage() {
           <StatCard title="Terminados" value={countFinished(books)} />
           <StatCard title="Favoritos" value={countFavorites(books)} />
         </div>
+      )}
+
+      {!loading && errors.length === 0 && countTotal(books) > 0 && (
+        <ReadingProgress finished={countFinished(books)} total={countTotal(books)} />
       )}
 
       <div>
