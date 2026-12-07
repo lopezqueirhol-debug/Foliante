@@ -149,7 +149,13 @@ export function BooksPage() {
 
       {loading && <p>Cargando libros...</p>}
       {errors.length > 0 && <p role="alert">{errors.join(' ')}</p>}
-      {!loading && errors.length === 0 && books.length === 0 && <p>Aun no tienes libros.</p>}
+      {!loading && errors.length === 0 && books.length === 0 && (
+        <p>
+          {filters.status || filters.favorite || filters.search
+            ? 'No se encontraron libros con los filtros actuales.'
+            : 'Aun no tienes libros.'}
+        </p>
+      )}
 
       <ul>
         {books.map((book) => (
