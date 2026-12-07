@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { listBooks, type Book } from '../api/books';
 import { StatCard } from '../components/StatCard';
-import { countTotal, countFinished, groupFinishedByYear } from '../stats/book-totals';
+import {
+  countTotal,
+  countFinished,
+  countFavorites,
+  groupFinishedByYear,
+} from '../stats/book-totals';
 import { getFinishedByMonth, type FinishedByMonth } from '../api/stats';
 import { MonthlyChart } from '../components/MonthlyChart';
 import { YearlyChart } from '../components/YearlyChart';
@@ -69,6 +74,7 @@ export function DashboardPage() {
         <div>
           <StatCard title="Libros" value={countTotal(books)} />
           <StatCard title="Terminados" value={countFinished(books)} />
+          <StatCard title="Favoritos" value={countFavorites(books)} />
         </div>
       )}
 

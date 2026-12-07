@@ -8,6 +8,10 @@ export function countFinished(books: Book[]): number {
   return books.filter((book) => book.finishedAt !== null).length;
 }
 
+export function countFavorites(books: Book[]): number {
+  return books.filter((book) => book.isFavorite).length;
+}
+
 export interface FinishedByYear {
   year: string;
   count: number;
