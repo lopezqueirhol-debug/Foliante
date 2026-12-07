@@ -30,7 +30,7 @@ export function LoginPage() {
     }
 
     saveToken(result.data.token);
-    navigate('/books', { replace: true });
+    navigate('/dashboard', { replace: true });
   }
 
   return (
