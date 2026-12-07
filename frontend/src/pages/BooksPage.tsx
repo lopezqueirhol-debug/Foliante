@@ -139,6 +139,8 @@ export function BooksPage() {
     await reload();
   }
 
+  const hasActiveFilters = Object.keys(filters).length > 0;
+
   return (
     <section>
       <h1>Biblioteca</h1>
@@ -169,7 +171,7 @@ export function BooksPage() {
       {errors.length > 0 && <p role="alert">{errors.join(' ')}</p>}
       {!loading && errors.length === 0 && books.length === 0 && (
         <p>
-          {filters.status || filters.favorite || filters.search
+          {hasActiveFilters
             ? 'No se encontraron libros con los filtros actuales.'
             : 'Aun no tienes libros.'}
         </p>
