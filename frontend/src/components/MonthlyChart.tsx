@@ -1,5 +1,6 @@
 import { Bar } from 'react-chartjs-2';
 import { FinishedByMonth } from '../api/stats';
+import { readToken } from '../charts/token-colors';
 import '../charts/register-chart';
 
 interface MonthlyChartProps {
@@ -13,7 +14,7 @@ export function MonthlyChart({ data }: MonthlyChartProps) {
       {
         label: 'Libros terminados',
         data: data.map((item) => item.count),
-        backgroundColor: '#3d4b3e',
+        backgroundColor: readToken('--accent'),
       },
     ],
   };
