@@ -1,10 +1,10 @@
 /* Foliante: paleta de marca. Tokens semanticos, no colores sueltos en los componentes. */
 :root {
-  --color-ink: #1e2320;       /* fondo oscuro, texto sobre claro */
-  --color-forest: #3d4b3e;    /* superficies y acentos */
-  --color-slate: #7b8b8b;     /* elementos secundarios, progreso */
-  --color-sand: #d8d1c6;      /* superficies neutras */
-  --color-cream: #f5f3e6;     /* texto sobre oscuro, fondo claro */
+  --color-ink: #1e2320; /* fondo oscuro, texto sobre claro */
+  --color-forest: #3d4b3e; /* superficies y acentos */
+  --color-slate: #7b8b8b; /* elementos secundarios, progreso */
+  --color-sand: #d8d1c6; /* superficies neutras */
+  --color-cream: #f5f3e6; /* texto sobre oscuro, fondo claro */
 
   color-scheme: dark;
   --bg: var(--color-ink);
@@ -13,6 +13,7 @@
   --text-muted: var(--color-sand);
   --accent: var(--color-slate);
   --border: var(--color-slate);
+  --danger: #e08a7e; /* excepcion funcional: error. No es color de marca. */
 }
 
 @media (prefers-color-scheme: light) {
@@ -24,6 +25,7 @@
     --text-muted: var(--color-forest);
     --accent: var(--color-forest);
     --border: var(--color-slate);
+    --danger: #9b2c2c; /* excepcion funcional: error. No es color de marca. */
   }
 }
 
@@ -35,6 +37,7 @@
   --text-muted: var(--color-forest);
   --accent: var(--color-forest);
   --border: var(--color-slate);
+  --danger: #9b2c2c; /* excepcion funcional: error. No es color de marca. */
 }
 
 :root[data-theme='dark'] {
@@ -45,4 +48,5 @@
   --text-muted: var(--color-sand);
   --accent: var(--color-slate);
   --border: var(--color-slate);
+  --danger: #e08a7e; /* excepcion funcional: error. No es color de marca. */
 }
