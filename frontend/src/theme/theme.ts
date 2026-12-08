@@ -16,3 +16,26 @@ export function resolveTheme(preference: ThemePreference): EffectiveTheme {
   }
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
+
+const THEME_KEY = 'foliante_theme';
+
+export function getStoredPreference(): ThemePreference {
+  try {
+    const value = localStorage.getItem(THEME_KEY);
+    return value === 'light' || value === 'dark' ? value : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+export function savePreference(preference: ThemePreference): void {
+  try {
+    if (preference === 'system') {
+      localStorage.removeItem(THEME_KEY);
+    } else {
+      localStorage.setItem(THEME_KEY, preference);
+    }
+  } catch {
+    // Si localStorage esta bloqueado, la preferencia dura solo esta sesion.
+  }
+}
