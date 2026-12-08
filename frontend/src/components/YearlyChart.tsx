@@ -1,5 +1,6 @@
 import { Bar } from 'react-chartjs-2';
 import type { FinishedByYear } from '../stats/book-totals';
+import { readToken } from '../charts/token-colors';
 import '../charts/register-chart';
 
 interface YearlyChartProps {
@@ -13,7 +14,7 @@ export function YearlyChart({ data }: YearlyChartProps) {
       {
         label: 'Libros terminados por año',
         data: data.map((item) => item.count),
-        backgroundColor: '#16a34a',
+        backgroundColor: readToken('--accent'),
       },
     ],
   };
