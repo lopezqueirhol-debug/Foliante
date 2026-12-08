@@ -73,10 +73,10 @@ export function DashboardPage() {
       {errors.length > 0 && <p role="alert">{errors.join(' ')}</p>}
 
       {!loading && errors.length === 0 && (
-        <div>
-          <StatCard title="Libros" value={countTotal(books)} />
-          <StatCard title="Terminados" value={countFinished(books)} />
-          <StatCard title="Favoritos" value={countFavorites(books)} />
+        <div className="stat-grid">
+          <StatCard title="Libros" value={countTotal(books)} tone="books" />
+          <StatCard title="Terminados" value={countFinished(books)} tone="finished" />
+          <StatCard title="Favoritos" value={countFavorites(books)} tone="favorites" />
         </div>
       )}
 
