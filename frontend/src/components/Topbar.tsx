@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { clearToken } from '../auth/session';
+import { Logo } from '../brand/Logo';
 
 export function Topbar() {
   const navigate = useNavigate();
@@ -11,7 +12,7 @@ export function Topbar() {
 
   return (
     <header>
-      <strong>Foliante</strong>
+      <Logo theme="dark" height={32} />
       <button type="button" onClick={handleLogout}>
         Salir
       </button>
