@@ -1,4 +1,5 @@
 import { Doughnut } from 'react-chartjs-2';
+import { readToken } from '../charts/token-colors';
 import '../charts/register-chart';
 
 interface FavoritesChartProps {
@@ -12,7 +13,7 @@ export function FavoritesChart({ favorites, total }: FavoritesChartProps) {
     datasets: [
       {
         data: [favorites, total - favorites],
-        backgroundColor: ['#16a34a', '#cbd5c1'],
+        backgroundColor: [readToken('--accent'), readToken('--border')],
         borderWidth: 0,
       },
     ],
