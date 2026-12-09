@@ -11,13 +11,11 @@ export function validateEmail(email: string): Error | null {
 }
 
 export function validatePassword(password: string): Error | null {
-  const valid =
-    password.length >= MIN_PASSWORD_LENGTH &&
-    password.length <= MAX_PASSWORD_LENGTH;
+  const valid = password.length >= MIN_PASSWORD_LENGTH && password.length <= MAX_PASSWORD_LENGTH;
 
   return valid
     ? null
     : new Error(
-        `La contraseña debe tener entre ${MIN_PASSWORD_LENGTH} y ${MAX_PASSWORD_LENGTH} caracteres.`,
+        `La contraseña debe tener entre ${MIN_PASSWORD_LENGTH} y ${MAX_PASSWORD_LENGTH} caracteres.`
       );
 }

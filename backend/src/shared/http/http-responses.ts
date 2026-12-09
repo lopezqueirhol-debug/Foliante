@@ -19,9 +19,6 @@ export function noContentResponse(): HttpResponse<null> {
   return { status: 204, body: null };
 }
 
-export function errorResponse(
-  status: number,
-  errors: string[],
-): HttpResponse<ErrorBody> {
+export function errorResponse(status: number, errors: string[]): HttpResponse<ErrorBody> {
   return { status, body: { errors } };
 }

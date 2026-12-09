@@ -16,9 +16,7 @@ export function validateIsbn(isbn: string): Error | null {
     (compactIsbn.length === 10 && ISBN_10_REGEX.test(compactIsbn)) ||
     (compactIsbn.length === 13 && ISBN_13_REGEX.test(compactIsbn));
 
-  return valid
-    ? null
-    : new Error('El ISBN debe contener 10 o 13 caracteres sin contar guiones.');
+  return valid ? null : new Error('El ISBN debe contener 10 o 13 caracteres sin contar guiones.');
 }
 
 export function validatePublishedYear(year: number | null): Error | null {
@@ -28,9 +26,7 @@ export function validatePublishedYear(year: number | null): Error | null {
   const maxYear = new Date().getFullYear();
   const valid = Number.isInteger(year) && year >= MIN_YEAR && year <= maxYear;
 
-  return valid
-    ? null
-    : new Error(`El año debe estar entre ${MIN_YEAR} y ${maxYear}.`);
+  return valid ? null : new Error(`El año debe estar entre ${MIN_YEAR} y ${maxYear}.`);
 }
 
 export function validateFinishedAt(finishedAt: string | null): Error | null {
@@ -63,12 +59,8 @@ export function validateBookChanges(changes: BookChanges): Error[] {
   return [
     changes.title !== undefined ? validateTitle(changes.title) : null,
     changes.isbn !== undefined ? validateIsbn(changes.isbn) : null,
-    changes.publishedYear !== undefined
-      ? validatePublishedYear(changes.publishedYear)
-      : null,
-    changes.finishedAt !== undefined
-      ? validateFinishedAt(changes.finishedAt)
-      : null,
+    changes.publishedYear !== undefined ? validatePublishedYear(changes.publishedYear) : null,
+    changes.finishedAt !== undefined ? validateFinishedAt(changes.finishedAt) : null,
   ].filter((error): error is Error => error !== null);
 }
 

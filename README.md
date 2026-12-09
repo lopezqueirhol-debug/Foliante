@@ -1,13 +1,14 @@
 # Foliante
 
-Aplicacion de biblioteca personal. Permite registrarse, iniciar sesion y gestionar los libros de cada usuario: crear, listar, editar, borrar y marcarlos como terminados. Incluye una grafica de libros terminados por mes.
+Aplicacion de biblioteca personal. Permite registrarse, iniciar sesion y gestionar los libros de cada usuario: crear, listar, editar, borrar, marcar favoritos, marcar como terminados, filtrar y buscar. Incluye un panel con totales y graficas de libros terminados por mes y por año, y un selector de tema (automatico, claro u oscuro).
 
 Proyecto de la asignatura Programacion III (ITLA), desarrollado con Git Flow.
 
 ## Tecnologias
 
-- Backend: TypeScript, Express 5, SQLite (`node:sqlite`), bcryptjs, jsonwebtoken.
-- Frontend: TypeScript, Vite, DOM nativo, Chart.js.
+- Backend: TypeScript, Express 5, SQLite integrado de Node (`node:sqlite`), bcryptjs, jsonwebtoken.
+- Frontend: TypeScript, React 19, React Router, Vite, Chart.js (`react-chartjs-2`).
+- Pruebas: Selenium WebDriver con el runner integrado de Node (`node:test`).
 
 ## Requisitos
 
@@ -57,7 +58,25 @@ npm install
 npm run dev
 ```
 
-Abre `http://localhost:5173`. El frontend llama a `/api` a traves del proxy de Vite, por lo que no necesita CORS.
+Abre `http://localhost:5173`. El frontend llama a `/api` a traves del proxy de Vite, por lo que no necesita CORS. El build de produccion agrega una Content-Security-Policy.
+
+## Pruebas
+
+Pruebas de extremo a extremo en `tests/e2e` (Selenium WebDriver con el runner integrado de Node). Requieren el backend y el frontend encendidos y la base sembrada.
+
+```powershell
+cd tests/e2e
+npm install
+npm test
+```
+
+Para generar el reporte HTML con las capturas de cada caso:
+
+```powershell
+npm run report
+```
+
+El reporte queda en `tests/e2e/evidencias/reporte.html`. Instrucciones detalladas en `tests/e2e/README.md`.
 
 ## Cambios de esquema
 
@@ -79,14 +98,15 @@ La base de datos se crea al arrancar. Si cambia el esquema, `CREATE TABLE IF NOT
 
 Autenticacion: enviar `Authorization: Bearer <token>`. Los errores siguen el formato `{ "errors": ["mensaje"] }`.
 
+`GET /api/books` acepta los filtros `status`, `favorite`, `search` y `sort`.
+
 ## Flujo de ramas
 
-- Ramas base: `main`, `dev`, `qa`.
-- Cada `feature/` o `hotfix/` nace de `dev` y tiene tres PR: a `dev`, a `qa` y a `main`.
-- Orden de fusion: `dev` → `qa` → `main`, con merge commit.
+- Ramas base: `main` y `dev`.
+- Cada `feature/` o `hotfix/` nace de `dev` y se integra a `dev` mediante un PR.
+- Los cambios llegan a `main` desde `dev` con un merge commit.
 
 ## Limitaciones conocidas
 
-- El JWT no tiene revocacion: al cerrar sesion solo se borra el token del navegador.
-- El modo oscuro sigue la preferencia del sistema; no hay boton para cambiarlo.
-- Si la sesion expira al escribir, el mensaje de sesion expirada no se muestra en esa pantalla.
+- El JWT se guarda en localStorage y no tiene revocacion: al cerrar sesion solo se borra del navegador.
+- Si la sesion expira al guardar desde un formulario, la app redirige a `/login` sin mostrar el aviso en esa pantalla.

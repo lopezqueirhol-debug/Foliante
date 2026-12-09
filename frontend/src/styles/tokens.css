@@ -1,0 +1,137 @@
+/* Foliante: tokens de marca. Colores sueltos solo aqui; los componentes usan variables semanticas.
+   Paleta de marca (logo): #1E2320 ink, #3D4B3E forest, #7B8B8B slate, #D8D1C6 sand, #F5F3E6 cream.
+   Paleta extendida (decision de diseno, no esta en el logo): #A5AD96, #A58F78, #6F7F64, #D8CBB5, #E3C98F, #D9B45A, #8C6D3F, #7A5F2E, #9A7A3A. */
+:root {
+  /* Base de marca */
+  --color-ink: #1e2320;
+  --color-forest: #3d4b3e;
+  --color-slate: #7b8b8b;
+  --color-sand: #d8d1c6;
+  --color-cream: #f5f3e6;
+
+  /* Extendida */
+  --color-sage: #a5ad96;
+  --color-sage-deep: #6f7f64;
+  --color-taupe: #a58f78;
+  --color-beige: #d8cbb5;
+  --color-gold: #e3c98f;
+  --color-gold-strong: #d9b45a;
+  --color-ochre: #8c6d3f;
+  --color-umber: #7a5f2e;
+  --color-olive: #9a7a3a;
+
+  /* Tonos derivados de los anteriores (capas) */
+  --color-ink-raised: #252d27;
+  --color-ink-soft: #29312b;
+  --color-ink-hover: #303a32;
+  --color-ivory: #fbf8ee;
+  --color-cream-deep: #ebe4d2;
+
+  /* Excepciones funcionales: error. No son color de marca. */
+  --color-danger-dark: #e08a7e;
+  --color-danger-light: #9b2c2c;
+
+  /* Glows de fondo (decorativos, muy suaves) */
+  --glow-1: rgba(165, 173, 150, 0.18);
+  --glow-2: rgba(165, 143, 120, 0.14);
+
+  /* Tema oscuro por defecto */
+  color-scheme: dark;
+  --bg: var(--color-ink);
+  --surface: var(--color-ink-raised);
+  --surface-soft: var(--color-ink-soft);
+  --surface-raised: var(--color-ink-hover);
+  --text: var(--color-cream);
+  --text-muted: #c9c6b2;
+  --accent: var(--color-sage);
+  --accent-hover: var(--color-beige);
+  --accent-text: var(--color-ink);
+  --highlight: var(--color-gold);
+  --highlight-text: var(--color-ink);
+  --border: #3f4a40;
+  --border-strong: var(--color-slate);
+  --progress: var(--color-sage);
+  --danger: var(--color-danger-dark);
+  --chart-1: #a5ad96;
+  --chart-2: #e3c98f;
+  --chart-3: #a58f78;
+  --chart-4: #d8cbb5;
+  --chart-5: #6f7f64;
+}
+
+/* Tema claro por preferencia del sistema */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --bg: var(--color-cream-deep);
+    --surface: var(--color-ivory);
+    --surface-soft: var(--color-cream);
+    --surface-raised: var(--color-sand);
+    --text: var(--color-ink);
+    --text-muted: #5a6356;
+    --accent: var(--color-forest);
+    --accent-hover: #2a382d;
+    --accent-text: var(--color-cream);
+    --highlight: var(--color-forest);
+    --highlight-text: var(--color-cream);
+    --border: var(--color-beige);
+    --border-strong: var(--color-taupe);
+    --progress: var(--color-sage-deep);
+    --danger: var(--color-danger-light);
+    --chart-1: #3d4b3e;
+    --chart-2: #8c6d3f;
+    --chart-3: #6f7f64;
+    --chart-4: #7a5f2e;
+    --chart-5: #9a7a3a;
+  }
+}
+
+/* Tema claro forzado por el usuario */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--color-cream-deep);
+  --surface: var(--color-ivory);
+  --surface-soft: var(--color-cream);
+  --surface-raised: var(--color-sand);
+  --text: var(--color-ink);
+  --text-muted: #5a6356;
+  --accent: var(--color-forest);
+  --accent-hover: #2a382d;
+  --accent-text: var(--color-cream);
+  --highlight: var(--color-forest);
+  --highlight-text: var(--color-cream);
+  --border: var(--color-beige);
+  --border-strong: var(--color-taupe);
+  --progress: var(--color-sage-deep);
+  --danger: var(--color-danger-light);
+  --chart-1: #3d4b3e;
+  --chart-2: #8c6d3f;
+  --chart-3: #6f7f64;
+  --chart-4: #7a5f2e;
+  --chart-5: #9a7a3a;
+}
+
+/* Tema oscuro forzado por el usuario (igual al oscuro por defecto) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--color-ink);
+  --surface: var(--color-ink-raised);
+  --surface-soft: var(--color-ink-soft);
+  --surface-raised: var(--color-ink-hover);
+  --text: var(--color-cream);
+  --text-muted: #c9c6b2;
+  --accent: var(--color-sage);
+  --accent-hover: var(--color-beige);
+  --accent-text: var(--color-ink);
+  --highlight: var(--color-gold);
+  --highlight-text: var(--color-ink);
+  --border: #3f4a40;
+  --border-strong: var(--color-slate);
+  --progress: var(--color-sage);
+  --danger: var(--color-danger-dark);
+  --chart-1: #a5ad96;
+  --chart-2: #e3c98f;
+  --chart-3: #a58f78;
+  --chart-4: #d8cbb5;
+  --chart-5: #6f7f64;
+}

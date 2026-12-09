@@ -8,24 +8,21 @@ import {
   type HttpResponse,
 } from '../../../shared/http/http-responses';
 
-type AnyBookResult =
-  CreateBookResult | GetBookByIdResult | UpdateBookResult | DeleteBookResult;
+type AnyBookResult = CreateBookResult | GetBookByIdResult | UpdateBookResult | DeleteBookResult;
 
 export type FailureResult = Extract<AnyBookResult, { ok: false }>;
 
-export function failureResponse(
-  result: FailureResult,
-): HttpResponse<ErrorBody> {
+export function failureResponse(result: FailureResult): HttpResponse<ErrorBody> {
   switch (result.reason) {
     case 'validation':
       return errorResponse(
         400,
-        result.errors.map((error) => error.message),
+        result.errors.map((error) => error.message)
       );
     case 'duplicate_isbn':
       return errorResponse(
         409,
-        result.errors.map((error) => error.message),
+        result.errors.map((error) => error.message)
       );
     case 'not_found':
       return errorResponse(404, ['Libro no encontrado.']);

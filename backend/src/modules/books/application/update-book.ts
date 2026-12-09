@@ -12,7 +12,7 @@ export function updateBook(
   repository: BookRepository,
   id: number,
   userId: number,
-  changes: BookChanges,
+  changes: BookChanges
 ): UpdateBookResult {
   const errors = validateBookChanges(changes);
   if (errors.length > 0) {
@@ -24,10 +24,7 @@ export function updateBook(
   try {
     updated = repository.update(id, userId, changes);
   } catch (err) {
-    if (
-      err instanceof Error &&
-      err.message.includes('UNIQUE constraint failed')
-    ) {
+    if (err instanceof Error && err.message.includes('UNIQUE constraint failed')) {
       return {
         ok: false,
         reason: 'duplicate_isbn',

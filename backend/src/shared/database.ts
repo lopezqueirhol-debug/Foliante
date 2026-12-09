@@ -19,9 +19,11 @@ export function initDatabase(dbPath: string): DatabaseSync {
             user_id INTEGER NOT NULL REFERENCES users(id),
             title TEXT NOT NULL,
             isbn TEXT NOT NULL,
+            author TEXT,
             published_year INTEGER,
             available INTEGER NOT NULL DEFAULT 1,
             finished_at TEXT,
+            is_favorite INTEGER NOT NULL DEFAULT 0 CHECK (is_favorite IN (0, 1)),
             created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
             UNIQUE (user_id, isbn)
         ) STRICT;

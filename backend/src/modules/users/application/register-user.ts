@@ -16,12 +16,11 @@ export interface RegisterUserInput {
 export async function registerUser(
   repository: UserRepository,
   hasher: PasswordHasher,
-  input: RegisterUserInput,
+  input: RegisterUserInput
 ): Promise<RegisterUserResult> {
-  const errors = [
-    validateEmail(input.email),
-    validatePassword(input.password),
-  ].filter((error): error is Error => error !== null);
+  const errors = [validateEmail(input.email), validatePassword(input.password)].filter(
+    (error): error is Error => error !== null
+  );
 
   if (errors.length > 0) {
     return { ok: false, reason: 'validation', errors };
