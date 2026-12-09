@@ -1,4 +1,4 @@
-import { By, until, type WebDriver, type WebElement } from 'selenium-webdriver';
+import { By, Key, until, type WebDriver, type WebElement } from 'selenium-webdriver';
 import { Select } from 'selenium-webdriver/lib/select';
 import { BASE_URL } from '../config';
 
@@ -15,17 +15,10 @@ export class BooksPage {
   async createBook(title: string, isbn: string): Promise<void> {
     await this.driver.findElement(By.xpath("//button[normalize-space()='Nuevo libro']")).click();
 
-    const dialog = await this.driver.wait(
-      until.elementLocated(By.css("[role='dialog']")),
-      5000
-    );
+    const dialog = await this.driver.wait(until.elementLocated(By.css("[role='dialog']")), 5000);
 
-    await dialog
-      .findElement(By.xpath(".//label[contains(., 'Titulo')]//input"))
-      .sendKeys(title);
-    await dialog
-      .findElement(By.xpath(".//label[contains(., 'ISBN')]//input"))
-      .sendKeys(isbn);
+    await dialog.findElement(By.xpath(".//label[contains(., 'Titulo')]//input")).sendKeys(title);
+    await dialog.findElement(By.xpath(".//label[contains(., 'ISBN')]//input")).sendKeys(isbn);
     await dialog.findElement(By.xpath(".//button[normalize-space()='Guardar']")).click();
 
     await this.driver.wait(until.stalenessOf(dialog), 5000);
@@ -33,10 +26,7 @@ export class BooksPage {
   }
 
   async bookItem(title: string): Promise<WebElement> {
-    return this.driver.wait(
-      until.elementLocated(By.xpath(`//li[contains(., '${title}')]`)),
-      5000
-    );
+    return this.driver.wait(until.elementLocated(By.xpath(`//li[contains(., '${title}')]`)), 5000);
   }
 
   async hasBook(title: string): Promise<boolean> {
@@ -72,9 +62,7 @@ export class BooksPage {
     }
 
     for (const item of items) {
-      const buttons = await item.findElements(
-        By.xpath(".//button[normalize-space()='Desmarcar']")
-      );
+      const buttons = await item.findElements(By.xpath(".//button[normalize-space()='Desmarcar']"));
       if (buttons.length === 0) {
         return false;
       }
@@ -92,8 +80,12 @@ export class BooksPage {
 
   async search(text: string): Promise<void> {
     const input = await this.driver.findElement(By.css("input[type='search']"));
-    await input.clear();
-    await input.sendKeys(text);
+    await input.sendKeys(Key.chord(Key.CONTROL, 'a'));
+    await input.sendKeys(Key.BACK_SPACE);
+
+    if (text) {
+      await input.sendKeys(text);
+    }
   }
 
   async filteredEmptyText(): Promise<string | null> {
