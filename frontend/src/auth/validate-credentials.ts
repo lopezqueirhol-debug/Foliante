@@ -1,4 +1,4 @@
-const EMAIL_PATTERN = /^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateCredentials(email: string, password: string): string | null {
   if (!email.trim() || !password) {
