@@ -82,7 +82,7 @@ describe('CP-14 Validacion de libros (HU-05)', () => {
     const original = `Prueba editar ${Date.now()}`;
     await books.createBook(original, uniqueIsbn());
 
-    const updated = `${original} (editado)`;
+    const updated = `Libro actualizado ${Date.now()}`;
     await books.clickInItem(original, 'Editar');
     const dialog = await books.waitForModal();
     await books.fillModalField(dialog, 'Titulo', updated);
