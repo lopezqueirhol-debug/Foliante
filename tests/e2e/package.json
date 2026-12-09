@@ -4,7 +4,7 @@
   "private": true,
   "description": "Pruebas automaticas de extremo a extremo de Foliante",
   "scripts": {
-    "test": "node --import tsx --test src/flows/*.test.ts",
+    "test": "node --import tsx --test --test-concurrency=1 src/flows/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
