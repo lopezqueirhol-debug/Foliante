@@ -1,11 +1,13 @@
 import { useState, type SyntheticEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { login } from '../api/auth';
 import { validateCredentials } from '../auth/validate-credentials';
 import { saveToken } from '../auth/session';
 
 export function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const registered = (location.state as { registered?: boolean } | null)?.registered ?? false;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<string[]>([]);
@@ -64,6 +66,8 @@ export function LoginPage() {
       </form>
 
       <Link to="/register">Crear cuenta</Link>
+
+      {registered && <p role="status">Cuenta creada, inicia sesion.</p>}
 
       {errors.length > 0 && <p role="alert">{errors.join(' ')}</p>}
     </main>

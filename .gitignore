@@ -161,3 +161,6 @@ data/
 *.db
 *.db-journal
 *.sqlite
+
+# Evidencias de pruebas automaticas (no se versionan)
+tests/e2e/evidencias/
