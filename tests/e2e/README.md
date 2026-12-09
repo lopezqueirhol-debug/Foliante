@@ -40,7 +40,18 @@ Para ver el navegador durante la ejecucion, usa `HEADLESS=false` en la misma ter
 | CP-10 | HU-10 Favoritos | flows/cp-10-favoritos.test.ts |
 | CP-11 | HU-11 Filtros | flows/cp-11-filtros.test.ts |
 | CP-12 | HU-12 y HU-13 Busqueda y orden | flows/cp-12-busqueda-orden.test.ts |
+| CP-13 | HU-03 Errores y limites de autenticacion | flows/cp-13-auth-errores.test.ts |
+| CP-14 | HU-05 Validacion de libros | flows/cp-14-validacion-libros.test.ts |
+| CP-15 | HU-06 Aislamiento de datos entre usuarios | flows/cp-15-aislamiento-datos.test.ts |
+| CP-16 | HU-05 y HU-12 Limites de la API | flows/cp-16-limites-api.test.ts |
 | CP-17 | HU-17 Tema claro y oscuro | flows/cp-17-tema.test.ts |
+
+Cada caso cubre el camino feliz y, cuando aplica, el camino de error y los limites del
+dominio (credenciales invalidas, duplicados, longitudes y rangos fuera de rango, ids
+invalidos, aislamiento entre usuarios y filtros invalidos).
+
+Los flujos CP-15 y CP-16 ejercitan la API directamente (sin navegador); el resto usa Selenium.
+Los flujos se ejecutan de uno en uno para evitar interferencias sobre la misma cuenta demo.
 
 Las capturas de cada ejecucion se guardan en `tests/e2e/evidencias/` (no se versionan).
 
@@ -48,4 +59,4 @@ Las capturas de cada ejecucion se guardan en `tests/e2e/evidencias/` (no se vers
 
 - `src/pages/`: page objects, una clase por pantalla.
 - `src/flows/`: un archivo por caso de prueba, con el numero de caso en el nombre.
-- `src/helpers/`: datos unicos y captura de evidencia.
+- `src/helpers/`: datos unicos, captura de evidencia y llamadas a la API.
