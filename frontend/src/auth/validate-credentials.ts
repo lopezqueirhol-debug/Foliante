@@ -4,7 +4,7 @@ export function validateCredentials(email: string, password: string): string | n
   if (!email.trim() || !password) {
     return 'Completa el correo y la contraseña.';
   }
-  if (EMAIL_PATTERN.test(email.trim())) {
+  if (!EMAIL_PATTERN.test(email.trim())) {
     return 'El correo no tiene un formato valido.';
   }
   return null;
