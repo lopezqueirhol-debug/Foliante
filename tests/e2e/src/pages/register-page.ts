@@ -14,4 +14,9 @@ export class RegisterPage {
     await this.driver.findElement(By.name('password')).sendKeys(password);
     await this.driver.findElement(By.xpath("//button[normalize-space()='Registrarme']")).click();
   }
+
+  async errorText(): Promise<string> {
+    const alert = await this.driver.wait(until.elementLocated(By.css("[role='alert']")), 5000);
+    return alert.getText();
+  }
 }
