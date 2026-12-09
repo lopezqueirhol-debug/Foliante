@@ -1,0 +1,19 @@
+{
+  "name": "foliante-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas automaticas de extremo a extremo de Foliante",
+  "scripts": {
+    "test": "node --import tsx --test src/flows/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.51.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/selenium-webdriver": "^4.35.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
