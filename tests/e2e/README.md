@@ -72,3 +72,4 @@ Cada caso registra su resultado (aprobado o fallo) y guarda una captura en
 - `src/pages/`: page objects, una clase por pantalla.
 - `src/flows/`: un archivo por caso de prueba, con el numero de caso en el nombre.
 - `src/helpers/`: datos unicos, captura de evidencia y llamadas a la API.
+- `templates/`: plantillas HTML (`reporte.html`, `tarjeta.html`) del reporte.
