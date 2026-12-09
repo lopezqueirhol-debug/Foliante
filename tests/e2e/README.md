@@ -17,6 +17,17 @@ Pruebas automaticas de extremo a extremo con Selenium y el runner integrado de N
 
 Para ver el navegador durante la ejecucion, usa `HEADLESS=false` en la misma terminal.
 
+## Reportes
+
+    npm test
+    npm run report
+
+- `npm test` limpia `evidencias/` antes de correr (script `pretest`).
+- `npm run report` genera `evidencias/reporte.html` con el resumen de la ultima
+  ejecucion: total, aprobadas, fallidas, duracion y una tarjeta por caso con su
+  descripcion y su captura (tambien cuando el caso falla).
+- Las capturas y el reporte viven en `tests/e2e/evidencias/` y no se versionan.
+
 ## Variables de entorno
 
 | Variable | Valor por defecto |
@@ -53,7 +64,8 @@ invalidos, aislamiento entre usuarios y filtros invalidos).
 Los flujos CP-15 y CP-16 ejercitan la API directamente (sin navegador); el resto usa Selenium.
 Los flujos se ejecutan de uno en uno para evitar interferencias sobre la misma cuenta demo.
 
-Las capturas de cada ejecucion se guardan en `tests/e2e/evidencias/` (no se versionan).
+Cada caso registra su resultado (aprobado o fallo) y guarda una captura en
+`tests/e2e/evidencias/`; el reporte HTML las reune para su revision.
 
 ## Estructura
 
