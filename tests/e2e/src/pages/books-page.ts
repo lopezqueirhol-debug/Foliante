@@ -25,6 +25,48 @@ export class BooksPage {
     await this.driver.wait(until.elementLocated(By.xpath(`//li[contains(., '${title}')]`)), 5000);
   }
 
+  async openCreateModal(): Promise<WebElement> {
+    await this.driver.findElement(By.xpath("//button[normalize-space()='Nuevo libro']")).click();
+    return this.waitForModal();
+  }
+
+  async waitForModal(): Promise<WebElement> {
+    return this.driver.wait(until.elementLocated(By.css("[role='dialog']")), 5000);
+  }
+
+  async fillModalField(dialog: WebElement, label: string, value: string): Promise<void> {
+    const input = await dialog.findElement(By.xpath(`.//label[contains(., '${label}')]//input`));
+    await input.sendKeys(Key.chord(Key.CONTROL, 'a'));
+    await input.sendKeys(Key.BACK_SPACE);
+
+    if (value) {
+      await input.sendKeys(value);
+    }
+  }
+
+  async submitModal(dialog: WebElement): Promise<void> {
+    await dialog.findElement(By.xpath(".//button[normalize-space()='Guardar']")).click();
+  }
+
+  async closeModal(dialog: WebElement): Promise<void> {
+    await dialog.findElement(By.xpath(".//button[normalize-space()='Cancelar']")).click();
+    await this.driver.wait(until.stalenessOf(dialog), 5000);
+  }
+
+  async modalAlertText(dialog: WebElement): Promise<string> {
+    const deadline = Date.now() + 5000;
+
+    while (Date.now() < deadline) {
+      const alerts = await dialog.findElements(By.css("[role='alert']"));
+      if (alerts.length > 0) {
+        return alerts[0]!.getText();
+      }
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+
+    throw new Error('No aparecio el mensaje de error del formulario.');
+  }
+
   async bookItem(title: string): Promise<WebElement> {
     return this.driver.wait(until.elementLocated(By.xpath(`//li[contains(., '${title}')]`)), 5000);
   }
