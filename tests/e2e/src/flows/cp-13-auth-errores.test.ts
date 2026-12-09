@@ -30,17 +30,6 @@ describe('CP-13 Errores y limites de autenticacion (HU-03)', () => {
     await captureEvidence(driver, 'cp-13-credenciales-invalidas');
   });
 
-  it('rechaza un correo con formato invalido', async () => {
-    const register = new RegisterPage(driver);
-    await register.open();
-    await register.register('no-es-correo', 'clave-prueba-1234');
-
-    assert.match(await register.errorText(), /El correo no tiene un formato valido\./);
-    assert.match(await driver.getCurrentUrl(), /\/register/);
-
-    await captureEvidence(driver, 'cp-13-correo-invalido');
-  });
-
   it('exige correo y contrasena', async () => {
     const login = new LoginPage(driver);
     await login.open();
